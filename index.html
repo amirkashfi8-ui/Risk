@@ -44,7 +44,7 @@ import {Chess} from 'chess.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const host=document.getElementById('game'), statusEl=document.getElementById('status');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x080a0e);
-const camera=new THREE.OrthographicCamera(-6.3,6.3,6.3,-6.3,.1,100);camera.position.set(0,15.5,10.5);camera.lookAt(0,0,0);
+const camera=new THREE.OrthographicCamera(-6.3,6.3,6.3,-6.3,.1,100);camera.position.set(0,20,5.5);camera.lookAt(0,0,0);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xf4f4f0,0x171a20,1.8));
 const sun=new THREE.DirectionalLight(0xffffff,3.4);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-11;sun.shadow.camera.right=11;sun.shadow.camera.top=11;sun.shadow.camera.bottom=-11;sun.shadow.bias=-0.00025;scene.add(sun);
@@ -56,7 +56,9 @@ const squareGeo=new THREE.BoxGeometry(1.16,.16,1.16);
 for(let r=0;r<8;r++)for(let c=0;c<8;c++){let m=new THREE.Mesh(squareGeo,(r+c)%2?dark:light);m.position.set((c-3.5)*1.2,0,(r-3.5)*1.2);m.receiveShadow=true;m.userData={square:String.fromCharCode(97+c)+(8-r)};board.add(m);
  const inset=new THREE.Mesh(new THREE.BoxGeometry(1.08,.025,1.08),mat((r+c)%2?0x555963:0xd8d8d2,.03));inset.position.set((c-3.5)*1.2,.09,(r-3.5)*1.2);board.add(inset);
 }
-const border=new THREE.Mesh(new THREE.BoxGeometry(10.15,.42,10.15),mat(0x343840,.72,.3));border.position.y=-.13;board.add(border);
+const platform=new THREE.Mesh(new THREE.BoxGeometry(10.65,.34,10.65),mat(0x171b22,.72,.28));platform.position.y=-.34;platform.castShadow=true;platform.receiveShadow=true;board.add(platform);
+ const platformTrim=new THREE.Mesh(new THREE.BoxGeometry(10.72,.055,10.72),mat(0x9b8052,.82,.22));platformTrim.position.y=-.16;board.add(platformTrim);
+ const border=new THREE.Mesh(new THREE.BoxGeometry(10.15,.42,10.15),mat(0x343840,.72,.3));border.position.y=-.13;board.add(border);
 const inner=new THREE.Mesh(new THREE.BoxGeometry(9.88,.14,9.88),mat(0x171a20,.65,.32));inner.position.y=.02;board.add(inner);
 const files='abcdefgh';let chess=new Chess(), pieces=new Map(), selected=null, legal=[], flipped=false, waitingPromotion=null, busy=false;
 const humanTemplates={w:null,b:null};
@@ -91,20 +93,24 @@ function humanPiece(type,color){
  const ring=new THREE.Mesh(new THREE.TorusGeometry(.31,.018,8,32),mat(pers?0xd7bd83:0xb7bdc7,.8,.2));
  ring.rotation.x=Math.PI/2;ring.position.y=.145;root.add(ring);
  const model=humanTemplates[color].clone(true);
+ // Each chessman owns its materials: capture fades must never hide its whole army.
+ model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();for(const m of (Array.isArray(o.material)?o.material:[o.material])){m.transparent=false;m.opacity=1;m.side=THREE.DoubleSide}}}});
  const bounds=new THREE.Box3().setFromObject(model), size=bounds.getSize(new THREE.Vector3()), center=bounds.getCenter(new THREE.Vector3());
  const roleScale={p:.82,n:1.04,b:.98,r:1.02,q:1.08,k:1.13}[type]||1;
- const scale=(1.12*roleScale)/Math.max(size.y,.001);
+ const scale=(1.28*roleScale)/Math.max(size.y,.001);
  model.scale.setScalar(scale);
  model.position.set(-center.x*scale,.16-bounds.min.y*scale,-center.z*scale);
- model.rotation.y=pers?0:Math.PI;
+ // Face both armies toward the center of the board.
+ model.rotation.y=pers?Math.PI:0;
  root.add(model);
  // Distinct chess ranks: raised imperial insignia on the base, without changing the source model.
  const rankColors={p:0x9ca3af,n:0x60a5fa,b:0x34d399,r:0xf59e0b,q:0xc084fc,k:0xfde68a};
- const rankRing=new THREE.Mesh(new THREE.TorusGeometry(type==='k'?.27:.22,.025,8,32),new THREE.MeshStandardMaterial({color:rankColors[type],metalness:.72,roughness:.24,emissive:rankColors[type],emissiveIntensity:.12}));
+ const rankRing=new THREE.Mesh(new THREE.TorusGeometry(type==='k'?.29:.25,.034,10,40),new THREE.MeshStandardMaterial({color:rankColors[type],metalness:.72,roughness:.2,emissive:rankColors[type],emissiveIntensity:.28}));
  rankRing.rotation.x=Math.PI/2;rankRing.position.y=.17;root.add(rankRing);
- if(type==='k'||type==='q'){
-  const insignia=new THREE.Mesh(new THREE.OctahedronGeometry(type==='k'?.10:.075),new THREE.MeshStandardMaterial({color:rankColors[type],metalness:.7,roughness:.2}));
-  insignia.position.set(0,1.30,0);root.add(insignia);
+ if(type==='k'||type==='q'||type==='r'||type==='b'||type==='n'){
+  const shape=type==='k'?new THREE.ConeGeometry(.13,.30,6):type==='q'?new THREE.ConeGeometry(.105,.23,7):type==='r'?new THREE.BoxGeometry(.20,.17,.16):type==='b'?new THREE.OctahedronGeometry(.12):new THREE.TorusGeometry(.105,.035,8,16);
+  const insignia=new THREE.Mesh(shape,new THREE.MeshStandardMaterial({color:rankColors[type],metalness:.78,roughness:.2,emissive:rankColors[type],emissiveIntensity:.18}));
+  insignia.position.set(0,type==='k'?1.43:1.32,0);root.add(insignia);
  }
  root.userData.baseY=.2;root.userData.phase=Math.random()*Math.PI*2;root.userData.restY=0;
  return root;
@@ -277,7 +283,7 @@ document.getElementById('begin').onclick=()=>{document.getElementById('start').s
 document.getElementById('new').onclick=()=>{newGame()};
 document.getElementById('undo').onclick=()=>{if(busy)return;chess.undo();if(chess.turn()==='b')chess.undo();selected=null;legal=[];redraw()};
 document.getElementById('flip').onclick=()=>{flipped=!flipped;board.rotation.y=flipped?Math.PI:0};
-function resize(){let w=host.clientWidth,h=host.clientHeight,aspect=w/h;const half=5.55;if(aspect>1){camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half}else{camera.left=-half;camera.right=half;camera.top=half/aspect;camera.bottom=-half/aspect}camera.updateProjectionMatrix();renderer.setSize(w,h)}
+function resize(){let w=host.clientWidth,h=host.clientHeight,aspect=w/h;const half=5.25;if(aspect>1){camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half}else{camera.left=-half;camera.right=half;camera.top=half/aspect;camera.bottom=-half/aspect}camera.updateProjectionMatrix();renderer.setSize(w,h)}
 window.addEventListener('resize',resize);resize();renderPieces();updateStatus();loadHumanArmies();
 const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();for(const g of pieces.values()){if(!g.userData.restY)g.userData.restY=g.position.y;g.position.y=g.userData.restY+Math.sin(t*2.1+g.userData.phase)*.018; if(!busy)g.rotation.y=Math.sin(t*1.15+g.userData.phase)*.018;}renderer.render(scene,camera)}animate();
 </script>
