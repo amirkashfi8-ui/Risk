@@ -40,34 +40,36 @@ import {Chess} from 'chess.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const host=document.getElementById('game'), statusEl=document.getElementById('status');
-// Recorded audio files uploaded to this repository.
+// Real MP3 audio uploaded to the repository.
 const SFX_FILE='./audio_4c7ad7fc88.mp3';
 const MUSIC_FILE='./audio_f7ec88e601.mp3';
 let sfxEnabled=true, musicEnabled=false, musicAudio=null;
+const sfxTemplate=new Audio(SFX_FILE);
+sfxTemplate.preload='auto';
 function playSfx(kind){
- if(!sfxEnabled || kind==='select' || kind==='undo')return;
- const sound=new Audio(SFX_FILE);
- sound.preload='auto';
- sound.volume=(kind==='capture'||kind==='mate'||kind==='check') ? 0.9 : 0.62;
- sound.play().catch(err=>console.warn('SFX playback unavailable:',err));
+ if(!sfxEnabled || kind==='select' || kind==='undo') return;
+ // Reuse the uploaded recorded effect; restart it for each game event.
+ const sound=sfxTemplate.cloneNode();
+ sound.volume=(kind==='capture'||kind==='mate'||kind==='check')?0.95:0.72;
+ sound.play().catch(err=>console.warn('Recorded SFX could not play:',err));
 }
 function startMusic(){
- if(musicEnabled)return;
- if(!musicAudio){musicAudio=new Audio(MUSIC_FILE);musicAudio.loop=true;musicAudio.preload='auto';musicAudio.volume=.28}
+ if(musicEnabled) return;
+ if(!musicAudio){musicAudio=new Audio(MUSIC_FILE);musicAudio.loop=true;musicAudio.preload='auto';musicAudio.volume=0.32;}
  musicEnabled=true;
- musicAudio.play().catch(err=>{musicEnabled=false;document.getElementById('musicToggle').textContent='♪';console.warn('Music playback unavailable:',err)});
+ musicAudio.play().catch(err=>{musicEnabled=false;document.getElementById('musicToggle').textContent='♪';console.warn('Recorded music could not play:',err);});
 }
 function stopMusic(){
  musicEnabled=false;
- if(musicAudio){musicAudio.pause();musicAudio.currentTime=0}
+ if(musicAudio){musicAudio.pause();musicAudio.currentTime=0;}
 }
 function toggleSfx(){
  sfxEnabled=!sfxEnabled;
  document.getElementById('sfxToggle').textContent=sfxEnabled?'🔊':'🔇';
- if(sfxEnabled)playSfx('start');
+ if(sfxEnabled) playSfx('move');
 }
 function toggleMusic(){
- if(musicEnabled)stopMusic();else startMusic();
+ if(musicEnabled) stopMusic(); else startMusic();
  document.getElementById('musicToggle').textContent=musicEnabled?'♫':'♪';
 }
 document.getElementById('sfxToggle').onclick=toggleSfx;
@@ -354,7 +356,7 @@ function aiMove(){if(chess.isGameOver()||chess.turn()!=='b')return;busy=true;sta
  else {for(let m of moves){chess.move(m);let score=minimax(depth-1,-Infinity,Infinity,false);chess.undo();score+=Math.random()*(level===3?1:12);if(score>bestScore){bestScore=score;best=[m]}else if(Math.abs(score-bestScore)<.1)best.push(m)}}
  let m=best[Math.floor(Math.random()*best.length)];busy=false;doMove(m.from,m.to,'q',false);
  },100)}
-document.getElementById('begin').onclick=()=>{initAudio();playSfx('start');document.getElementById('start').style.display='none';newGame();startMusic();document.getElementById('musicToggle').textContent='♫'};
+document.getElementById('begin').onclick=()=>{playSfx('start');document.getElementById('start').style.display='none';newGame();startMusic();document.getElementById('musicToggle').textContent='♫'};
 document.getElementById('new').onclick=()=>{newGame()};
 document.getElementById('undo').onclick=()=>{if(busy)return;playSfx('undo');chess.undo();if(chess.turn()==='b')chess.undo();selected=null;legal=[];redraw()};
 document.getElementById('flip').onclick=()=>{flipped=!flipped;board.rotation.y=flipped?Math.PI:0};
