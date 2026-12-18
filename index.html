@@ -270,7 +270,7 @@ $('start').onclick=startGame;$('resume').onclick=()=>{if(!loadGame())toast('با
   const rim=new THREE.PointLight(0x398cff,95,1150);rim.position.set(700,300,250);scene.add(rim);
   const world=new THREE.Group();scene.add(world);
   const slab=new THREE.Mesh(new THREE.BoxGeometry(W+22,H+22,22),new THREE.MeshStandardMaterial({color:0x263c40,metalness:.48,roughness:.36}));slab.position.set(W/2,H/2,-15);world.add(slab);
-  world.add(Object.assign(new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshStandardMaterial({color:0x123c4b,metalness:.32,roughness:.42,emissive:0x08212b,emissiveIntensity:.42})),{position:new THREE.Vector3(W/2,H/2,-2)}));
+  const oceanPlane=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshStandardMaterial({color:0x123c4b,metalness:.32,roughness:.42,emissive:0x08212b,emissiveIntensity:.42}));oceanPlane.position.set(W/2,H/2,-2);world.add(oceanPlane);
   const tc=document.createElement('canvas');tc.width=tc.height=512;const ctx=tc.getContext('2d');ctx.fillStyle='#8c9275';ctx.fillRect(0,0,512,512);
   for(let i=0;i<18000;i++){const x=Math.random()*512,y=Math.random()*512,v=65+Math.random()*125;ctx.fillStyle='rgba('+v+','+(v+Math.random()*18)+','+(v-18)+','+(Math.random()*.16)+')';ctx.fillRect(x,y,1+Math.random()*3,1+Math.random()*3)}
   const tex=new THREE.CanvasTexture(tc);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(2,2);
