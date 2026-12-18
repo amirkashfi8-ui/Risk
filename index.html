@@ -379,6 +379,7 @@ $('start').onclick=startGame;$('resume').onclick=()=>{if(!loadGame())toast('با
    camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,1800);
    renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
    renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
+   const pmrem=new THREE.PMREMGenerator(renderer);new RGBELoader().load('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloppenheim_06_puresky_1k.hdr',hdr=>{const env=pmrem.fromEquirectangular(hdr);scene.environment=env.texture;hdr.dispose();pmrem.dispose()},undefined,err=>console.warn('Poly Haven HDRI unavailable; using local lighting',err));
    scene.add(new THREE.HemisphereLight(0xb9e8ff,0x263244,2.1));
    const sun=new THREE.DirectionalLight(0xffe4bd,3.2);sun.position.set(-80,140,100);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
    const rim=new THREE.PointLight(0x24bfff,260,260);rim.position.set(15,35,-90);scene.add(rim);
