@@ -245,7 +245,7 @@ $('start').onclick=startGame;$('resume').onclick=()=>{if(!loadGame())toast('با
   const scene=new THREE.Scene();
   scene.background=new THREE.Color('#102b37');
   const camera=new THREE.PerspectiveCamera(34,W/H,.1,3000);
-  camera.up.set(0,-1,0);camera.position.set(W/2, H/2-48, 1230);camera.lookAt(W/2,H/2,0);
+  camera.up.set(0,-1,0);camera.position.set(W/2, 90, 930);camera.lookAt(W/2,H/2,0);
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -272,7 +272,7 @@ $('start').onclick=startGame;$('resume').onclick=()=>{if(!loadGame())toast('با
    for(const shape of shapes){
     const geometry=new THREE.ExtrudeGeometry(shape,{depth:7,steps:1,bevelEnabled:true,bevelSegments:2,bevelSize:1.15,bevelThickness:1.6,curveSegments:5});
     geometry.computeVertexNormals();
-    const material=new THREE.MeshStandardMaterial({color:base[['NA','SA','EU','AF','AS','OC'][0]]||0xb6b08d,metalness:.18,roughness:.48});
+    const material=new THREE.MeshStandardMaterial({color:0xb6b08d,metalness:.18,roughness:.48});
     const mesh=new THREE.Mesh(geometry,material);
     mesh.position.z=1;mesh.userData.index=index;
     mesh.castShadow=false;mesh.receiveShadow=true;boardGroup.add(mesh);meshes.push(mesh);
