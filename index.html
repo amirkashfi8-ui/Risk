@@ -64,6 +64,21 @@ footer{opacity:.9}
  #boardHint{bottom:88px;max-width:calc(100% - 20px);font-size:8px}
  #side{max-height:142px}
 }
+
+/* CC0 photographic materials + readable army counters */
+#board{background-image:linear-gradient(135deg,#102b38d9,#06131deF),url("https://cdn.polyhaven.com/asset_img/primary/wood_table.png?height=900&quality=90");background-size:cover;background-position:center}
+.boardTop{background-image:linear-gradient(145deg,#18333ed9,#0d202bd9),url("https://cdn.polyhaven.com/asset_img/primary/wood_table.png?height=900&quality=90");background-size:cover;background-position:center;box-shadow:0 7px 0 #0a1720,0 13px 0 #07121a,0 24px 35px #000b,inset 0 0 35px #0008,inset 0 1px 0 #fff4}
+#commandDock{background-image:linear-gradient(145deg,#122633ed,#08151fee),url("https://cdn.polyhaven.com/asset_img/primary/metal_plate.png?height=500&quality=90");background-size:cover;background-position:center;background-blend-mode:normal}
+.territory .token{stroke:#fff8df;stroke-width:2.2;filter:url(#shadow) drop-shadow(0 2px 3px #000d)}
+.territory .inner{fill:#07131c;opacity:.34;stroke:#fff9e5;stroke-width:.7}
+.territory text{font-family:Arial,Tahoma,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;font-weight:1000;pointer-events:none;paint-order:stroke;stroke:#06111b;stroke-width:3.4px;stroke-linejoin:round}
+.territory .num{font-size:13px;font-weight:1000;letter-spacing:-.4px}
+.territory .halo{stroke:#fff6d8;stroke-width:2.2;filter:drop-shadow(0 0 5px #fff8)}
+.territory.selected .halo{opacity:.42;stroke:#ffe28c;stroke-width:3}
+.territory.selected .token{stroke:#fff2a8;stroke-width:3;filter:url(#shadow) drop-shadow(0 0 7px #ffd36a)}
+.territory-shape{stroke:#e5e9d8;stroke-width:1.9;filter:drop-shadow(0 2px 2px #06121a)}
+.sea-route{stroke:#ffe3a2;stroke-width:2.8;filter:drop-shadow(0 1px 3px #06121a)}
+@media(max-width:850px){.territory .num{font-size:14px}.territory .token{stroke-width:2.5}.territory .inner{opacity:.22}}
 </style></head><body><div id="app">
 <header><div class="brand"><div class="crest">♜</div><div><h1>RISK · WORLD DOMINATION</h1><div class="sub">GLOBAL STRATEGY COMMAND · CLASSIC RULESET</div></div></div><div class="stats"><div class="stat">دور <b id="round">۱</b></div><div class="stat">قلمرو <b id="owned">۰</b></div><div class="stat">نیرو <b id="reserve">۰</b></div></div></header>
 <main><section id="board"><div id="boardTopbar"><span class="tag">WORLD MAP · 42 TERRITORIES</span><span class="tag" id="turnTag">آماده‌سازی</span></div><div class="boardTop"><svg id="map" class="map" viewBox="0 0 749.81909 519.06781" preserveAspectRatio="xMidYMid meet"><defs><filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="landmasses"></g><g id="connections"></g><g id="nodes"></g></svg></div><div id="boardHint">قلمرو را انتخاب کن · در حمله ابتدا مبدأ و سپس مقصد را لمس کن</div><div id="commandDock"><div class="dockLabel"><span>فرماندهی میدان نبرد</span><small>TACTICAL CONTROLS</small></div><div class="actions"><button id="deploy">＋ استقرار نیرو</button><button id="attack">⚔ حمله</button><button id="fortify">⇄ جابه‌جایی</button><button id="end">پایان نوبت ←</button><button id="trade">کارت‌ها</button><button id="save">ذخیره</button></div></div><div id="toast" class="toast"></div></section>
@@ -112,7 +127,7 @@ async function buildMap(){
   const bend=Math.min(34,len*.12),qx=mx-dy/len*bend,qy=my+dx/len*bend;
   links.insertAdjacentHTML('beforeend','<path class="sea-route" data-from="'+i+'" data-to="'+j+'" d="M '+a.x+' '+a.y+' Q '+qx+' '+qy+' '+b.x+' '+b.y+'"/>');
  });
- T.forEach((t,i)=>nodes.insertAdjacentHTML('beforeend','<g class="territory" id="territory-'+i+'" data-id="'+i+'"><circle class="halo" r="13" cx="'+t.x+'" cy="'+t.y+'"/><circle class="token" r="9.5" cx="'+t.x+'" cy="'+t.y+'" fill="#506477"/><circle class="inner" r="6.3" cx="'+t.x+'" cy="'+t.y+'"/><text class="num" x="'+t.x+'" y="'+(t.y+.5)+'">'+t.army+'</text></g>'));
+ T.forEach((t,i)=>nodes.insertAdjacentHTML('beforeend','<g class="territory" id="territory-'+i+'" data-id="'+i+'"><circle class="halo" r="17" cx="'+t.x+'" cy="'+t.y+'"/><circle class="token" r="13.5" cx="'+t.x+'" cy="'+t.y+'" fill="#506477"/><circle class="inner" r="10.5" cx="'+t.x+'" cy="'+t.y+'"/><text class="num" x="'+t.x+'" y="'+(t.y+.5)+'">'+t.army+'</text></g>'));
  nodes.querySelectorAll('.territory').forEach(el=>el.addEventListener('click',()=>select(+el.dataset.id)));
  land.querySelectorAll('.territory-shape').forEach(el=>el.addEventListener('click',()=>select(+el.dataset.territory)));
  $('legend').innerHTML=N.map((n,i)=>'<span><i class="dot" style="background:#'+C[i].toString(16).padStart(6,'0')+'"></i>'+n+'</span>').join('');
