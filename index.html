@@ -66,7 +66,7 @@ function playSfx(kind){
  if(!sfxEnabled)return;initAudio();if(!audioCtx)return;
  if(kind==='select'){tone(880,.075,'triangle',.11);tone(1320,.09,'sine',.045,.025);return}
  if(kind==='move'){tone(105,.16,'triangle',.23,0,-42);noise(.12,.12,520,.015);tone(185,.09,'sine',.055,.035);return}
- if(kind==='capture'){noise(.34,.34,1900);tone(92,.42,'sawtooth',.22,0,-48);tone(620,.26,'metallic',.12,.025,-350);tone(980,.19,'sine',.08,.04,-480);return}
+ if(kind==='capture'){noise(.34,.34,1900);tone(92,.42,'sawtooth',.22,0,-48);tone(620,.26,'triangle',.12,.025,-350);tone(980,.19,'sine',.08,.04,-480);return}
  if(kind==='check'){tone(78,.48,'sine',.34,0,-22);tone(156,.36,'triangle',.17,.08,-45);noise(.22,.13,360,.04);return}
  if(kind==='mate'){tone(58,1.15,'sine',.42,0,-30);tone(87,.9,'triangle',.27,.05,-45);tone(174,.7,'sawtooth',.13,.12,-80);noise(.65,.24,500,.08);return}
  if(kind==='start'){tone(110,1.05,'sawtooth',.16,0,45);tone(164.8,1.25,'triangle',.14,.12,25);tone(220,.9,'sine',.12,.28,0);noise(.65,.09,700,.1);return}
