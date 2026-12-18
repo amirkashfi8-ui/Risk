@@ -158,9 +158,25 @@ button:disabled{filter:saturate(.35);opacity:.42}
 .territory-shape.selected{fill-opacity:.28!important;stroke:#fff4b8!important;stroke-width:2.8!important}
 #mapLabels{opacity:.72}
 @media(max-width:850px){.boardTop{transform:perspective(1000px) rotateX(8deg)}}
+
+/* CINEMATIC COMMAND THEATER */
+#boardTopbar{z-index:8}
+#cinemaHud{position:absolute;z-index:7;right:12px;top:48px;display:flex;gap:6px;flex-wrap:wrap;max-width:62%;pointer-events:auto}
+#cinemaHud button{font-size:9px;padding:6px 9px;border-radius:8px;background:linear-gradient(180deg,#263f4cdd,#0a1722ee);border-color:#6b8790;box-shadow:0 3px 12px #0009}
+#cameraReadout{position:absolute;z-index:7;left:12px;top:48px;background:#07131dcc;border:1px solid #6b879077;border-radius:8px;padding:6px 9px;color:#d7e8e7;font-size:9px;pointer-events:none}
+#miniMap{position:absolute;z-index:7;right:12px;bottom:92px;width:132px;height:84px;border:1px solid #d5bd80;border-radius:8px;background:#07151ddd;box-shadow:0 5px 16px #000a;pointer-events:none}
+#cinemaStatus{position:absolute;z-index:7;left:12px;bottom:92px;display:flex;gap:5px;flex-wrap:wrap;pointer-events:none}
+#cinemaStatus span{font-size:8px;color:#e4e9dc;background:#07131dcc;border:1px solid #7e9b9366;border-radius:7px;padding:5px 7px}
+#risk3d{z-index:0}
+#map{z-index:1;touch-action:manipulation}
+.boardTop{touch-action:pan-y}
+#cinemaHud button.active{border-color:#ffe19a;color:#ffe4a8;box-shadow:0 0 12px #eac16b55}
+#cinemaFlash{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,#ffb35a55,transparent 58%)}
+@media(max-width:850px){#cinemaHud{top:46px;right:7px;max-width:68%;gap:4px}#cinemaHud button{font-size:8px;padding:5px 6px}#cameraReadout{top:46px;left:7px;font-size:8px}#miniMap{width:102px;height:65px;right:7px;bottom:93px}#cinemaStatus{left:7px;bottom:93px;max-width:55%}#cinemaStatus span{font-size:7px;padding:4px 5px}}
+@media(max-width:430px){#cinemaHud button{padding:4px 5px;font-size:7px}#miniMap{width:88px;height:56px}#cinemaStatus{max-width:53%}}
 </style></head><body><div id="app">
 <header><div class="brand"><div class="crest">♜</div><div><h1>RISK · WORLD DOMINATION</h1><div class="sub">GLOBAL STRATEGY COMMAND · CLASSIC RULESET</div></div></div><div class="stats"><div class="stat">دور <b id="round">۱</b></div><div class="stat">قلمرو <b id="owned">۰</b></div><div class="stat">نیرو <b id="reserve">۰</b></div></div></header>
-<main><section id="board"><div id="boardTopbar"><span class="tag">WORLD MAP · 42 TERRITORIES</span><span class="tag" id="turnTag">آماده‌سازی</span></div><div class="boardTop"><canvas id="risk3d" aria-label="نمای سه‌بعدی نقشه"></canvas><svg id="map" class="map" viewBox="0 0 749.81909 519.06781" preserveAspectRatio="xMidYMid meet"><defs><radialGradient id="oceanGlow"><stop offset="0" stop-color="#285b63"/><stop offset=".62" stop-color="#153642"/><stop offset="1" stop-color="#091923"/></radialGradient><pattern id="oceanGrid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#8bd6d0" stroke-opacity=".075" stroke-width=".7"/><circle cx="0" cy="0" r="1.2" fill="#b5ece5" fill-opacity=".12"/></pattern><filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="mapAtmosphere"><rect width="749.819" height="519.068" fill="url(#oceanGlow)"/><rect width="749.819" height="519.068" fill="url(#oceanGrid)"/><g fill="none" stroke="#9be5df" stroke-opacity=".10"><ellipse cx="375" cy="260" rx="340" ry="225"/><ellipse cx="375" cy="260" rx="285" ry="185"/><path d="M20 260H730M375 10V510"/></g><text x="375" y="28" fill="#bde6df" fill-opacity=".23" font-size="12" font-weight="800" text-anchor="middle" letter-spacing="5">GLOBAL THEATER OF WAR</text></g><g id="landmasses"></g><g id="mapLabels" pointer-events="none" fill="#f3e5bd" fill-opacity=".34" font-size="12" font-weight="900" letter-spacing="2" text-anchor="middle"><text x="170" y="205">NORTH AMERICA</text><text x="265" y="395">SOUTH AMERICA</text><text x="405" y="170">EUROPE</text><text x="390" y="360">AFRICA</text><text x="585" y="215">ASIA</text><text x="650" y="465">OCEANIA</text></g><g id="connections"></g><g id="nodes"></g></svg></div><div id="boardHint">قلمرو را انتخاب کن · در حمله ابتدا مبدأ و سپس مقصد را لمس کن</div><div id="commandDock"><div class="dockLabel"><span>فرماندهی میدان نبرد</span><small>TACTICAL CONTROLS</small></div><div class="actions"><button id="deploy"><span class="btnGlyph">♟</span><span>استقرار نیرو</span></button><button id="attack"><span class="btnGlyph">⚔</span><span>حمله</span></button><button id="fortify"><span class="btnGlyph">⇄</span><span>جابه‌جایی</span></button><button id="end"><span class="btnGlyph">⏭</span><span>پایان نوبت ←</span></button><button id="trade"><span class="btnGlyph">♜</span><span>کارت‌ها</span></button><button id="save"><span class="btnGlyph">◈</span><span>ذخیره</span></button></div></div><div id="toast" class="toast"></div></section>
+<main><section id="board"><div id="boardTopbar"><span class="tag">WORLD MAP · 42 TERRITORIES</span><span class="tag" id="turnTag">آماده‌سازی</span></div><div class="boardTop"><canvas id="risk3d" aria-label="نمای سه‌بعدی نقشه"></canvas><div id="cinemaHud"><button id="camReset">◎ زاویه اصلی</button><button id="dayToggle">☼ روز / شب</button><button id="weatherToggle">☁ هوا: صاف</button></div><div id="cameraReadout">CAM: FREE ORBIT · 360°</div><canvas id="miniMap" width="264" height="168"></canvas><div id="cinemaStatus"><span id="weatherLabel">آب‌وهوا: صاف</span><span id="lightLabel">نور: روز</span><span>قلمروها: ۴۲</span></div><div id="cinemaFlash"></div><svg id="map" class="map" viewBox="0 0 749.81909 519.06781" preserveAspectRatio="xMidYMid meet"><defs><radialGradient id="oceanGlow"><stop offset="0" stop-color="#285b63"/><stop offset=".62" stop-color="#153642"/><stop offset="1" stop-color="#091923"/></radialGradient><pattern id="oceanGrid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#8bd6d0" stroke-opacity=".075" stroke-width=".7"/><circle cx="0" cy="0" r="1.2" fill="#b5ece5" fill-opacity=".12"/></pattern><filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="mapAtmosphere"><rect width="749.819" height="519.068" fill="url(#oceanGlow)"/><rect width="749.819" height="519.068" fill="url(#oceanGrid)"/><g fill="none" stroke="#9be5df" stroke-opacity=".10"><ellipse cx="375" cy="260" rx="340" ry="225"/><ellipse cx="375" cy="260" rx="285" ry="185"/><path d="M20 260H730M375 10V510"/></g><text x="375" y="28" fill="#bde6df" fill-opacity=".23" font-size="12" font-weight="800" text-anchor="middle" letter-spacing="5">GLOBAL THEATER OF WAR</text></g><g id="landmasses"></g><g id="mapLabels" pointer-events="none" fill="#f3e5bd" fill-opacity=".34" font-size="12" font-weight="900" letter-spacing="2" text-anchor="middle"><text x="170" y="205">NORTH AMERICA</text><text x="265" y="395">SOUTH AMERICA</text><text x="405" y="170">EUROPE</text><text x="390" y="360">AFRICA</text><text x="585" y="215">ASIA</text><text x="650" y="465">OCEANIA</text></g><g id="connections"></g><g id="nodes"></g></svg></div><div id="boardHint">قلمرو را انتخاب کن · در حمله ابتدا مبدأ و سپس مقصد را لمس کن</div><div id="commandDock"><div class="dockLabel"><span>فرماندهی میدان نبرد</span><small>TACTICAL CONTROLS</small></div><div class="actions"><button id="deploy"><span class="btnGlyph">♟</span><span>استقرار نیرو</span></button><button id="attack"><span class="btnGlyph">⚔</span><span>حمله</span></button><button id="fortify"><span class="btnGlyph">⇄</span><span>جابه‌جایی</span></button><button id="end"><span class="btnGlyph">⏭</span><span>پایان نوبت ←</span></button><button id="trade"><span class="btnGlyph">♜</span><span>کارت‌ها</span></button><button id="save"><span class="btnGlyph">◈</span><span>ذخیره</span></button></div></div><div id="toast" class="toast"></div></section>
 <aside id="side"><div class="panel"><div class="turn"><div class="turnName"><i class="dot" id="turnDot"></i> <span id="turnPlayer">فرمانده</span></div><span class="phase" id="phase">آماده‌سازی</span></div><div class="hint" id="turnInfo">برای آغاز بازی، تنظیمات را انتخاب کن.</div></div><div class="panel"><h2>فرماندهان</h2><div class="players" id="players"></div></div><div class="panel"><h2>قلمرو انتخاب‌شده</h2><div class="detail" id="detail">هنوز قلمرویی انتخاب نشده است.</div></div><div class="panel"><h2>کارت‌های قلمرو <span id="cardCount"></span></h2><div class="cardrow" id="cards"></div><div class="hint">با فتح حداقل یک قلمرو در هر نوبت، یک کارت دریافت می‌کنی.</div></div><div class="panel"><h2>گزارش نبردها</h2><div class="log" id="log"><div>ستاد فرماندهی آماده است.</div></div></div></aside></main><footer><div class="legend" id="legend"></div><div>RISK ENGINE · CLASSIC 42 · MAP: GR0GMINT (CC BY-SA 3.0 / GFDL)</div></footer></div>
 <div id="modal"><div class="dialog" id="setup"><h2>WORLD DOMINATION</h2><p>نبرد جهانی بر اساس قوانین کلاسیک ریسک. تعداد فرماندهان، تعداد بازیکنان انسانی و شیوه بازی را انتخاب کن.</p><div class="setupGrid"><label class="field">تعداد کل فرماندهان<select id="total"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><label class="field">بازیکنان انسانی<select id="humans"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="field">درجه هوش مصنوعی<select id="difficulty"><option value="easy">آسان</option><option value="normal" selected>متوسط</option><option value="hard">سخت</option></select></label><label class="field">شیوه بازی<select id="mode"><option value="classic" selected>قوانین کلاسیک</option><option value="quick">شروع سریع</option></select></label></div><button class="gold wide" id="start">شروع جنگ جهانی</button><button class="wide" id="resume">ادامه بازی ذخیره‌شده</button><p style="font-size:9px">در حالت چندنفره محلی، بازیکنان به نوبت از همین دستگاه استفاده می‌کنند. هیچ پرداخت واقعی در بازی وجود ندارد.</p></div><div class="dialog hidden" id="battle"><h2>گزارش درگیری</h2><p id="battleText"></p><div class="battleDice" id="diceA"></div><div style="text-align:center;color:#aebdc4;font-size:10px">مهاجم در برابر مدافع</div><div class="battleDice" id="diceD"></div><button class="gold wide" id="battleOk">ادامه عملیات</button></div><div class="dialog hidden" id="gameover"><h2>پیروزی نهایی</h2><p id="winnerText"></p><button class="gold wide" id="newGame">بازی جدید</button></div></div>
 <script>
@@ -211,11 +227,11 @@ async function buildMap(){
  land.querySelectorAll('.territory-shape').forEach(el=>el.addEventListener('click',()=>select(+el.dataset.territory)));
  $('legend').innerHTML=N.map((n,i)=>'<span><i class="dot" style="background:#'+C[i].toString(16).padStart(6,'0')+'"></i>'+n+'</span>').join('');
 }function paint(){const base={NA:'#d6c18a',SA:'#c78d70',EU:'#8da7bd',AF:'#b99a72',AS:'#91a88a',OC:'#9b91bd'};T.forEach((t,i)=>{let g=$('territory-'+i),path=document.querySelector('.territory-shape[data-territory="'+i+'"]');if(!g)return;let color=t.owner<0?(base[t.cont]||'#b9b08c'):'#'+C[t.owner].toString(16).padStart(6,'0');g.querySelector('.token').setAttribute('fill',t.owner<0?'#536775':'#'+C[t.owner].toString(16).padStart(6,'0'));g.querySelector('.num').textContent=t.army;g.classList.toggle('selected',selected===i);g.style.opacity=t.owner<0?.72:1;if(path){path.setAttribute('fill',color);path.classList.toggle('selected',selected===i);path.style.opacity=t.owner<0?'.88':'1'}})}
-function render(){paint();window.RISK_TERRITORIES=T;if(window.updateRisk3D)window.updateRisk3D(T);let p=active(),t=T[selected];$('round').textContent=round;$('owned').textContent=owned(current).length;$('reserve').textContent=reserve;$('turnPlayer').textContent=p?'فرمانده '+N[current]:'فرمانده';$('turnDot').style.background=p?'#'+C[current].toString(16).padStart(6,'0'):'#888';$('phase').textContent=({deploy:'تقویت نیرو',attack:'مرحله حمله',fortify:'جابه‌جایی'})[phase]||'آماده‌سازی';$('turnTag').textContent=p?'فرمانده '+N[current]:'آماده‌سازی';$('turnInfo').textContent=phase==='deploy'?'نیروهای تقویتی: '+reserve+' · قلمروهای خودت را برای استقرار انتخاب کن.':phase==='attack'?'یک قلمرو خودی را انتخاب کن، سپس روی قلمرو دشمن همسایه بزن.':'یک بار نیرو را بین دو قلمرو همسایه خودی جابه‌جا کن، سپس نوبت را پایان بده.';$('players').innerHTML=players.map((q,i)=>'<div class="player '+(i===current?'active':'')+'"><span><i class="dot" style="background:#'+C[i].toString(16).padStart(6,'0')+'"></i> '+N[i]+' '+(q.human?'(انسان)':'(هوش مصنوعی)')+'</span><small>'+owned(i).length+' قلمرو · '+owned(i).reduce((a,b)=>a+b.army,0)+' نیرو · '+q.cards.length+' کارت</small></div>').join('');$('detail').innerHTML=t?'<b style="color:#e5cf9b">'+t.name+'</b><br>'+continents.find(c=>c.id===t.cont).name+' · مالک: '+(t.owner<0?'بدون مالک':N[t.owner])+' · نیرو: '+t.army+'<br>همسایه‌ها: '+t.neighbors.map(i=>T[i].name).join('، '):'برای مشاهده اطلاعات، یک قلمرو را انتخاب کن.';$('cards').innerHTML=p?p.cards.map(c=>'<div class="riskcard"><b>'+c.symbol+'</b>'+(c.type==='wild'?'وحشی':c.type==='inf'?'پیاده':c.type==='cav'?'سواره':'توپخانه')+'</div>').join(''):'';$('cardCount').textContent=p?'('+p.cards.length+')':'';$('deploy').disabled=phase!=='deploy'||!t||t.owner!==current||reserve<1||!p?.human;$('attack').disabled=phase!=='attack'||!t||t.owner!==current||t.army<2||!t.neighbors.some(i=>T[i].owner!==current)||!p?.human;$('fortify').disabled=phase!=='fortify'||!t||t.owner!==current||t.army<2||fortified||!p?.human;$('trade').disabled=!p?.human||p.cards.length<3||phase!=='deploy';$('end').textContent=phase==='deploy'?'رفتن به حمله ←':phase==='attack'?'پایان حمله ←':'پایان نوبت ←';$('end').disabled=!p?.human;if(gameStarted)saveGame(false)}
+function render(){paint();window.RISK_TERRITORIES=T;if(window.risk3DUpdateHUD)window.risk3DUpdateHUD(T);if(window.updateRisk3D)window.updateRisk3D(T);let p=active(),t=T[selected];$('round').textContent=round;$('owned').textContent=owned(current).length;$('reserve').textContent=reserve;$('turnPlayer').textContent=p?'فرمانده '+N[current]:'فرمانده';$('turnDot').style.background=p?'#'+C[current].toString(16).padStart(6,'0'):'#888';$('phase').textContent=({deploy:'تقویت نیرو',attack:'مرحله حمله',fortify:'جابه‌جایی'})[phase]||'آماده‌سازی';$('turnTag').textContent=p?'فرمانده '+N[current]:'آماده‌سازی';$('turnInfo').textContent=phase==='deploy'?'نیروهای تقویتی: '+reserve+' · قلمروهای خودت را برای استقرار انتخاب کن.':phase==='attack'?'یک قلمرو خودی را انتخاب کن، سپس روی قلمرو دشمن همسایه بزن.':'یک بار نیرو را بین دو قلمرو همسایه خودی جابه‌جا کن، سپس نوبت را پایان بده.';$('players').innerHTML=players.map((q,i)=>'<div class="player '+(i===current?'active':'')+'"><span><i class="dot" style="background:#'+C[i].toString(16).padStart(6,'0')+'"></i> '+N[i]+' '+(q.human?'(انسان)':'(هوش مصنوعی)')+'</span><small>'+owned(i).length+' قلمرو · '+owned(i).reduce((a,b)=>a+b.army,0)+' نیرو · '+q.cards.length+' کارت</small></div>').join('');$('detail').innerHTML=t?'<b style="color:#e5cf9b">'+t.name+'</b><br>'+continents.find(c=>c.id===t.cont).name+' · مالک: '+(t.owner<0?'بدون مالک':N[t.owner])+' · نیرو: '+t.army+'<br>همسایه‌ها: '+t.neighbors.map(i=>T[i].name).join('، '):'برای مشاهده اطلاعات، یک قلمرو را انتخاب کن.';$('cards').innerHTML=p?p.cards.map(c=>'<div class="riskcard"><b>'+c.symbol+'</b>'+(c.type==='wild'?'وحشی':c.type==='inf'?'پیاده':c.type==='cav'?'سواره':'توپخانه')+'</div>').join(''):'';$('cardCount').textContent=p?'('+p.cards.length+')':'';$('deploy').disabled=phase!=='deploy'||!t||t.owner!==current||reserve<1||!p?.human;$('attack').disabled=phase!=='attack'||!t||t.owner!==current||t.army<2||!t.neighbors.some(i=>T[i].owner!==current)||!p?.human;$('fortify').disabled=phase!=='fortify'||!t||t.owner!==current||t.army<2||fortified||!p?.human;$('trade').disabled=!p?.human||p.cards.length<3||phase!=='deploy';$('end').textContent=phase==='deploy'?'رفتن به حمله ←':phase==='attack'?'پایان حمله ←':'پایان نوبت ←';$('end').disabled=!p?.human;if(gameStarted)saveGame(false)}
 function select(i){if(!gameStarted||!active().human)return;let t=T[i];if((phase==='attack'||phase==='fortify')&&source>=0&&i!==source){let a=T[source];if(phase==='attack'&&a.owner===current&&t.owner!==current&&a.neighbors.includes(i)){selected=i;attackTerritory(source,i);return}if(phase==='fortify'&&a.owner===current&&t.owner===current&&a.neighbors.includes(i)){selected=i;moveArmy(source,i);return}}selected=i;if((phase==='attack'||phase==='fortify')&&t.owner===current){source=i;toast('مبدأ انتخاب شد؛ مقصد مجاور را انتخاب کن')}render()}
 function roll(n){return Array.from({length:n},()=>1+Math.floor(Math.random()*6)).sort((a,b)=>b-a)}
 function showBattle(a,b,ra,rd,la,ld,cap){$('battleText').textContent=a+' به '+b+' حمله کرد. تلفات مهاجم: '+la+' · مدافع: '+ld+(cap?' · قلمرو تصرف شد!':'');$('diceA').innerHTML=ra.map(v=>'<div class="die">'+v+'</div>').join('');$('diceD').innerHTML=rd.map(v=>'<div class="die">'+v+'</div>').join('');$('battle').classList.remove('hidden')}
-function attackTerritory(a,b){let A=T[a],D=T[b];if(A.owner!==current||D.owner===current||!A.neighbors.includes(b)||A.army<2)return;let ad=Math.min(3,A.army-1),dd=Math.min(2,D.army),ra=roll(ad),rd=roll(dd),la=0,ld=0;for(let k=0;k<Math.min(ra.length,rd.length);k++){if(ra[k]>rd[k]){D.army--;ld++}else{A.army--;la++}}let cap=false;if(D.army<=0){D.owner=current;D.army=0;cap=true;turnCaptured=true;let move=Math.min(A.army-1,Math.max(1,ad));A.army-=move;D.army=move;log('✦ '+D.name+' فتح شد.')}log('نبرد '+A.name+' با '+D.name+' | تاس مهاجم '+ra.join('/')+' در برابر '+rd.join('/')+' | تلفات '+la+'/'+ld);showBattle(A.name,D.name,ra,rd,la,ld,cap);selected=b;source=cap?-1:a;checkElimination();render();checkWinner()}
+function attackTerritory(a,b){let A=T[a],D=T[b];if(A.owner!==current||D.owner===current||!A.neighbors.includes(b)||A.army<2)return;let ad=Math.min(3,A.army-1),dd=Math.min(2,D.army),ra=roll(ad),rd=roll(dd),la=0,ld=0;for(let k=0;k<Math.min(ra.length,rd.length);k++){if(ra[k]>rd[k]){D.army--;ld++}else{A.army--;la++}}let cap=false;if(D.army<=0){D.owner=current;D.army=0;cap=true;turnCaptured=true;let move=Math.min(A.army-1,Math.max(1,ad));A.army-=move;D.army=move;log('✦ '+D.name+' فتح شد.')}log('نبرد '+A.name+' با '+D.name+' | تاس مهاجم '+ra.join('/')+' در برابر '+rd.join('/')+' | تلفات '+la+'/'+ld);showBattle(A.name,D.name,ra,rd,la,ld,cap);if(window.risk3DBattle)window.risk3DBattle(a,b,cap);selected=b;source=cap?-1:a;checkElimination();render();checkWinner()}
 function moveArmy(a,b){let A=T[a],B=T[b];if(fortified||A.owner!==current||B.owner!==current||!A.neighbors.includes(b)||A.army<2)return;let n=Math.max(1,Math.floor((A.army-1)/2));A.army-=n;B.army+=n;fortified=true;source=-1;log(n+' نیرو از '+A.name+' به '+B.name+' منتقل شد.');render()}
 function makeCard(){let t=owned(current)[Math.floor(Math.random()*owned(current).length)],type=['inf','cav','art'][Math.floor(Math.random()*3)];return{type,symbol:type==='inf'?'♟':type==='cav'?'♞':'✹',territory:t?t.id:-1}}
 function findSet(cards){for(let a=0;a<cards.length;a++)for(let b=a+1;b<cards.length;b++)for(let c=b+1;c<cards.length;c++){let q=[cards[a].type,cards[b].type,cards[c].type],s=new Set(q);if(s.size===1||s.size===3||q.includes('wild'))return [a,b,c]}return null}
@@ -229,85 +245,119 @@ function startGame(){let total=+$('total').value,humans=Math.min(+$('humans').va
 function saveGame(show=true){if(!gameStarted)return;let d={players,current,phase,selected,source,reserve,round,difficulty,turnCaptured,fortified,tradeValue,T:T.map(t=>({owner:t.owner,army:t.army}))};try{localStorage.setItem('risk_world_save',JSON.stringify(d));if(show)toast('بازی ذخیره شد')}catch(e){if(show)toast('ذخیره‌سازی در دسترس نیست')}}
 function loadGame(){try{let d=JSON.parse(localStorage.getItem('risk_world_save'));if(!d||!d.T||d.T.length!==42)return false;players=d.players;current=d.current;phase=d.phase;selected=d.selected;source=d.source;reserve=d.reserve;round=d.round;difficulty=d.difficulty;turnCaptured=d.turnCaptured;fortified=d.fortified;tradeValue=d.tradeValue;T.forEach((t,i)=>{t.owner=d.T[i].owner;t.army=d.T[i].army});gameStarted=true;$('modal').classList.add('hidden');render();log('بازی ذخیره‌شده بازیابی شد.');if(!active().human)runAI();return true}catch(e){return false}}
 function aiDeploy(){let list=owned(current),border=list.filter(t=>t.neighbors.some(i=>T[i].owner!==current));let target=(border.length?border:list).sort((a,b)=>b.neighbors.filter(i=>T[i].owner!==current).length-a.neighbors.filter(i=>T[i].owner!==current).length)[0];if(target){target.army+=reserve;log(N[current]+' نیروها را در '+target.name+' مستقر کرد.')}reserve=0}
-function aiAttack(){let limit=difficulty==='hard'?14:difficulty==='easy'?3:8;while(limit-->0){let candidates=owned(current).filter(a=>a.army>1&&a.neighbors.some(i=>T[i].owner!==current)).sort((a,b)=>b.army-a.army);if(!candidates.length)break;let a=candidates[0],b=T[a.neighbors.filter(i=>T[i].owner!==current).map(i=>T[i]).sort((x,y)=>x.army-y.army)[0].id];let threshold=difficulty==='hard'?1:difficulty==='normal'?3:5;if(a.army<=b.army+threshold)break;let ra=roll(Math.min(3,a.army-1)),rd=roll(Math.min(2,b.army));for(let k=0;k<Math.min(ra.length,rd.length);k++){if(ra[k]>rd[k])b.army--;else a.army--}if(b.army<=0){b.owner=current;b.army=Math.max(1,Math.min(3,a.army-1));a.army-=b.army;turnCaptured=true;log(N[current]+' قلمرو '+b.name+' را فتح کرد.');checkElimination();if(checkWinner())return}}}
-function runAI(){if(aiBusy||!gameStarted||active().human)return;aiBusy=true;function step(){if(!gameStarted||active().human){aiBusy=false;return}if(phase==='deploy'){if(active().cards.length>=3&&findSet(active().cards))trade(current);aiDeploy();phase='attack';render();setTimeout(step,500)}else if(phase==='attack'){aiAttack();if(!gameStarted){aiBusy=false;return}phase='fortify';render();setTimeout(step,650)}else{let list=owned(current).filter(t=>t.army>1&&t.neighbors.some(i=>T[i].owner===current));if(list.length){let a=list.sort((x,y)=>y.army-x.army)[0],b=T[a.neighbors.find(i=>T[i].owner===current)];let n=Math.floor((a.army-1)/2);if(n>0){a.army-=n;b.army+=n}}if(turnCaptured&&active().cards.length<5)active().cards.push(makeCard());turnCaptured=false;let alive=players.map((p,i)=>p.alive?i:-1).filter(i=>i>=0);current=alive[(alive.indexOf(current)+1)%alive.length];if(current===0)round++;phase='deploy';reserve=reinforcements(current);selected=owned(current)[0]?.id??-1;aiBusy=false;log('نوبت '+N[current]+' آغاز شد.');render();if(!active().human)runAI()}}setTimeout(step,600)}
-$('start').onclick=startGame;$('resume').onclick=()=>{if(!loadGame())toast('بازی ذخیره‌شده‌ای پیدا نشد')};$('battleOk').onclick=()=>{$('battle').classList.add('hidden');if(!active().human)runAI()};$('deploy').onclick=()=>deploy(selected);$('attack').onclick=()=>{if(selected>=0){source=selected;toast('قلمرو دشمن همسایه را انتخاب کن')}};$('fortify').onclick=()=>{if(selected>=0){source=selected;toast('قلمرو خودی همسایه را انتخاب کن')}};$('end').onclick=nextPhase;$('trade').onclick=()=>trade();$('save').onclick=()=>saveGame(true);$('newGame').onclick=()=>{$('gameover').classList.add('hidden');$('modal').classList.remove('hidden')};$('humans').onchange=()=>{if(+$('humans').value>+$('total').value)$('humans').value=$('total').value};$('total').onchange=()=>{if(+$('humans').value>+$('total').value)$('humans').value=$('total').value};buildMap().then(()=>render()).catch(e=>{console.error(e);toast('نقشه بارگذاری نشد؛ صفحه را تازه‌سازی کن')});render();
-})();
-</script>
-<script type="module">
+function aiAttack(){let limit=difficulty==='hard'?14:difficulty==='easy'?3:8;while(limit-->0){let candidates=owned(current).filter(a=>a.army>1&&a.neighbors.some(i=>T[i].owner!==current)).sort((a,b)=>b.army-a.army);if(!candidates.length)break;let a=candidates[0],b=T[a.neighbors.filter(i=>T[i].owner!==current).map(i=>T[i]).sort((x,y)=>x.army-y.army)[0].id];let threshold=difficulty==='hard'?1:difficulty==='normal'?3:5;if(a.army<=b.army+threshold)break;let ra=roll(Math.min(3,a.army-1)),rd=roll(Math.min(2,b.army));for(let k=0;k<Math.<script type="module">
 (async()=>{
- const canvas=document.getElementById('risk3d'),board=document.querySelector('.boardTop');
- if(!canvas||!board)return;
+ const board=document.querySelector('.boardTop'),canvas=document.getElementById('risk3d'),svg=document.getElementById('map');
+ if(!board||!canvas||!svg)return;
  try{
   const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
   const {SVGLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/SVGLoader.js');
   const W=749.81909,H=519.06781;
-  const scene=new THREE.Scene();
-  scene.background=new THREE.Color('#102b37');
-  const camera=new THREE.PerspectiveCamera(34,W/H,.1,3000);
-  camera.up.set(0,-1,0);camera.position.set(W/2, 90, 930);camera.lookAt(W/2,H/2,0);
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x102b37);scene.fog=new THREE.FogExp2(0x102b37,.00042);
+  const camera=new THREE.PerspectiveCamera(39,W/H,.1,3500);camera.up.set(0,-1,0);
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
-  renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
-  scene.add(new THREE.AmbientLight(0x9cc7d0,1.15));
-  const key=new THREE.DirectionalLight(0xffe2b1,2.7);key.position.set(-260,-380,620);scene.add(key);
-  const fill=new THREE.DirectionalLight(0x55c9d2,1.15);fill.position.set(500,180,360);scene.add(fill);
-  const rim=new THREE.PointLight(0x398cff,85,1100);rim.position.set(700,300,230);scene.add(rim);
-  const boardGroup=new THREE.Group();scene.add(boardGroup);
-  const slab=new THREE.Mesh(new THREE.BoxGeometry(W+15,H+15,18),new THREE.MeshStandardMaterial({color:0x263e43,metalness:.48,roughness:.36}));
-  slab.position.set(W/2,H/2,-13);boardGroup.add(slab);
-  const ocean=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshStandardMaterial({color:0x123a48,metalness:.3,roughness:.58,emissive:0x071b25,emissiveIntensity:.35}));
-  ocean.position.set(W/2,H/2,-3);boardGroup.add(ocean);
-  const grid=new THREE.GridHelper(900,32,0x4c8790,0x2d6874);grid.rotation.x=Math.PI/2;grid.position.set(W/2,H/2,-2.7);grid.scale.set(1,.72,1);grid.material.transparent=true;grid.material.opacity=.13;boardGroup.add(grid);
-  const response=await fetch('map.svg');if(!response.ok)throw new Error('map.svg load failed');
-  const svgText=await response.text(),parsed=new SVGLoader().parse(svgText);
-  const base={NA:0xd6c18a,SA:0xc78d70,EU:0x8da7bd,AF:0xb99a72,AS:0x91a88a,OC:0x9b91bd};
-  const meshes=[];
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  const hemi=new THREE.HemisphereLight(0xb9d8e2,0x26332c,1.7);scene.add(hemi);
+  const sun=new THREE.DirectionalLight(0xffdfae,3.0);sun.position.set(-260,-380,680);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+  const fill=new THREE.DirectionalLight(0x54b8d2,1.45);fill.position.set(520,180,360);scene.add(fill);
+  const rim=new THREE.PointLight(0x398cff,95,1150);rim.position.set(700,300,250);scene.add(rim);
+  const world=new THREE.Group();scene.add(world);
+  const slabMat=new THREE.MeshStandardMaterial({color:0x263c40,metalness:.48,roughness:.36});
+  const slab=new THREE.Mesh(new THREE.BoxGeometry(W+22,H+22,22),slabMat);slab.position.set(W/2,H/2,-15);slab.receiveShadow=true;world.add(slab);
+  const oceanMat=new THREE.MeshStandardMaterial({color:0x123c4b,metalness:.32,roughness:.42,emissive:0x08212b,emissiveIntensity:.42});
+  const ocean=new THREE.Mesh(new THREE.PlaneGeometry(W,H),oceanMat);ocean.position.set(W/2,H/2,-2);world.add(ocean);
+  // Procedural fine-grain terrain texture: no paid assets or external image dependency.
+  const texCanvas=document.createElement('canvas');texCanvas.width=512;texCanvas.height=512;const tc=texCanvas.getContext('2d');
+  tc.fillStyle='#8c9275';tc.fillRect(0,0,512,512);
+  for(let i=0;i<18000;i++){const x=Math.random()*512,y=Math.random()*512,v=65+Math.random()*125;tc.fillStyle='rgba('+v+','+(v+Math.random()*18)+','+(v-18)+','+(Math.random()*.16)+')';tc.fillRect(x,y,1+Math.random()*3,1+Math.random()*3)}
+  const terrainTex=new THREE.CanvasTexture(texCanvas);terrainTex.colorSpace=THREE.SRGBColorSpace;terrainTex.wrapS=terrainTex.wrapT=THREE.RepeatWrapping;terrainTex.repeat.set(2,2);
+  const base={NA:0x879a83,SA:0xb28a70,EU:0x8ba2b0,AF:0xb49a6d,AS:0x8e9c75,OC:0x9b8eae};
+  const response=await fetch('map.svg');if(!response.ok)throw new Error('map.svg missing');const parsed=new SVGLoader().parse(await response.text());
+  const territoryMeshes=[],armyGroups=[],labels=[];
+  const palette=[0x398ed8,0xd9514d,0xd7ae43,0x54a979,0x9670ca,0xd98243];
+  const unitMat=new THREE.MeshStandardMaterial({color:0xc9d2d3,metalness:.72,roughness:.3});
+  const gunMat=new THREE.MeshStandardMaterial({color:0x465b61,metalness:.65,roughness:.36});
+  const groundRing=new THREE.MeshStandardMaterial({color:0x111d22,metalness:.35,roughness:.5});
+  // Individual raised territories are indexed directly to the original 42-territory map.
   for(const path of parsed.paths){
-   const node=path.userData&&path.userData.node;
-   const index=node?Number(node.getAttribute('data-index')):NaN;
+   const node=path.userData?.node;const index=node?Number(node.getAttribute('data-index')):NaN;
    if(!Number.isInteger(index)||index<0||index>41)continue;
    const shapes=SVGLoader.createShapes(path);
    for(const shape of shapes){
-    const geometry=new THREE.ExtrudeGeometry(shape,{depth:7,steps:1,bevelEnabled:true,bevelSegments:2,bevelSize:1.15,bevelThickness:1.6,curveSegments:5});
+    const geometry=new THREE.ExtrudeGeometry(shape,{depth:9,steps:1,bevelEnabled:true,bevelSegments:2,bevelSize:1.15,bevelThickness:1.8,curveSegments:5});
     geometry.computeVertexNormals();
-    const material=new THREE.MeshStandardMaterial({color:0xb6b08d,metalness:.18,roughness:.48});
-    const mesh=new THREE.Mesh(geometry,material);
-    mesh.position.z=1;mesh.userData.index=index;
-    mesh.castShadow=false;mesh.receiveShadow=true;boardGroup.add(mesh);meshes.push(mesh);
+    const material=new THREE.MeshStandardMaterial({color:base.NA,map:terrainTex,metalness:.12,roughness:.82,roughnessMap:null});
+    const mesh=new THREE.Mesh(geometry,material);mesh.position.z=0;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.index=index;world.add(mesh);territoryMeshes.push(mesh);
+    const edge=new THREE.LineSegments(new THREE.EdgesGeometry(geometry,25),new THREE.LineBasicMaterial({color:0xe9e1c9,transparent:true,opacity:.43}));edge.position.copy(mesh.position);world.add(edge);
    }
   }
-  if(!meshes.length)throw new Error('SVG territory paths were not parsed');
-  const edgeMat=new THREE.LineBasicMaterial({color:0xe8e3c9,transparent:true,opacity:.35});
-  meshes.forEach(m=>{const edge=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,24),edgeMat);edge.position.copy(m.position);boardGroup.add(edge);});
-  function resize(){
-   const w=Math.max(1,board.clientWidth),h=Math.max(1,board.clientHeight);
-   renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
-  }
-  const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(board);resize();
-  const palette=[0x4d9ce0,0xe05b55,0xd7b64f,0x6fbd83,0xa67bd1,0xdf8c4c];
-  window.updateRisk3D=(territories)=>{
-   for(const m of meshes){
-    const t=territories[m.userData.index];if(!t)continue;
-    const col=t.owner>=0?palette[t.owner]:base[t.cont]||0xb6b08d;
-    m.material.color.setHex(col);
-    m.material.emissive.setHex(t.owner>=0?col:0x000000);
-    m.material.emissiveIntensity=t.owner>=0?.075:0;
+  if(!territoryMeshes.length)throw new Error('42 SVG territories could not be extruded');
+  // Armies: tiny 3D infantry, armored vehicles and artillery pieces, updated from live game state.
+  const soldierGeo=new THREE.CapsuleGeometry(1.35,3.2,3,5),headGeo=new THREE.SphereGeometry(1.15,7,6);
+  const tankGeo=new THREE.BoxGeometry(5.8,3.7,2.4),turretGeo=new THREE.CylinderGeometry(1.8,2.2,1.3,8),barrelGeo=new THREE.CylinderGeometry(.42,.42,4.8,6);
+  function makeArmy(index,x,y){
+   const g=new THREE.Group();g.position.set(x,y,12);g.userData.index=index;
+   const pad=new THREE.Mesh(new THREE.CylinderGeometry(8,9,2,16),groundRing);pad.rotation.x=Math.PI/2;pad.position.z=-1;g.add(pad);
+   const models=[];
+   for(let i=0;i<6;i++){
+    const soldier=new THREE.Group();const body=new THREE.Mesh(soldierGeo,unitMat),head=new THREE.Mesh(headGeo,new THREE.MeshStandardMaterial({color:0xd9b78c,roughness:.8}));
+    body.position.z=2.2;head.position.z=5.1;soldier.add(body,head);
+    const xoff=((i%3)-1)*5.0,yoff=(Math.floor(i/3)-.5)*5.3;soldier.position.set(xoff,yoff,1);soldier.scale.setScalar(i<3?1:.86);g.add(soldier);models.push(soldier);
    }
+   const tank=new THREE.Group();const hull=new THREE.Mesh(tankGeo,gunMat),turret=new THREE.Mesh(turretGeo,gunMat),barrel=new THREE.Mesh(barrelGeo,gunMat);
+   hull.position.z=2;turret.position.z=4.2;barrel.rotation.x=Math.PI/2;barrel.position.set(0,-2.4,4.4);tank.add(hull,turret,barrel);tank.position.set(10,1,1);g.add(tank);
+   const badge=makeBadge('1');badge.position.set(0,-14,13);g.add(badge);
+   g.userData.models=models;g.userData.tank=tank;g.userData.badge=badge;world.add(g);armyGroups[index]=g;return g;
+  }
+  function makeBadge(value){
+   const c=document.createElement('canvas');c.width=128;c.height=64;const x=c.getContext('2d');x.fillStyle='#08131ddd';x.strokeStyle='#f0d18b';x.lineWidth=5;x.beginPath();x.roundRect(4,4,120,56,16);x.fill();x.stroke();x.fillStyle='#fff';x.font='bold 34px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(value,64,33);
+   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false}));s.scale.set(18,9,1);return s;
+  }
+  const svgDoc=new DOMParser().parseFromString(await (await fetch('map.svg')).text(),'image/svg+xml');
+  for(const el of svgDoc.querySelectorAll('path[data-index]')){
+   const i=+el.dataset.index,x=+el.dataset.cx,y=+el.dataset.cy;
+   if(Number.isFinite(x)&&Number.isFinite(y))makeArmy(i,x,y);
+  }
+  // 3D camera: free orbit, full rotation, zoom, and two-finger pan.
+  const target=new THREE.Vector3(W/2,H/2,0);let theta=0,phi=.24,radius=1020;
+  function placeCamera(){phi=THREE.MathUtils.clamp(phi,.08,1.35);radius=THREE.MathUtils.clamp(radius,570,1800);camera.position.set(target.x+Math.sin(theta)*Math.sin(phi)*radius,target.y+Math.cos(phi)*radius,target.z+Math.cos(theta)*Math.sin(phi)*radius);camera.lookAt(target);camera.updateProjectionMatrix()}
+  placeCamera();
+  let pointers=new Map(),lastMid=null,lastDist=0,dragged=false,down=null;
+  function point(e){return{x:e.clientX,y:e.clientY}}
+  board.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,point(e));if(pointers.size===1){down=point(e);dragged=false;lastMid=point(e)}else if(pointers.size===2){const a=[...pointers.values()];lastMid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};lastDist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}},{passive:true});
+  board.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,point(e));const a=[...pointers.values()];if(a.length===1&&down){const dx=e.clientX-lastMid.x,dy=e.clientY-lastMid.y;if(Math.abs(e.clientX-down.x)+Math.abs(e.clientY-down.y)>7)dragged=true;if(dragged){theta-=dx*.006;phi=THREE.MathUtils.clamp(phi+dy*.004,.08,1.35);placeCamera()}lastMid=point(e)}else if(a.length>=2){const mid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2},dist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);radius*=Math.pow(lastDist/Math.max(1,dist),1.2);target.x-=(mid.x-lastMid.x)*radius/Math.max(250,board.clientWidth)*.65;target.y-=(mid.y-lastMid.y)*radius/Math.max(250,board.clientWidth)*.65;lastDist=dist;lastMid=mid;placeCamera()}},{passive:true});
+  const clearPointer=e=>{pointers.delete(e.pointerId);if(!pointers.size){down=null;lastMid=null}if(pointers.size<2)lastDist=0};
+  board.addEventListener('pointerup',clearPointer);board.addEventListener('pointercancel',clearPointer);
+  board.addEventListener('wheel',e=>{radius=THREE.MathUtils.clamp(radius*Math.exp(e.deltaY*.001),570,1800);placeCamera();e.preventDefault()},{passive:false});
+  board.addEventListener('click',e=>{if(dragged){e.stopPropagation();e.preventDefault();dragged=false}},true);
+  document.getElementById('camReset').onclick=()=>{theta=0;phi=.24;radius=1020;target.set(W/2,H/2,0);placeCamera()};
+  let night=false,weather=0;
+  const weatherNames=['صاف','مه‌آلود','بارانی','برفی'];
+  const particles=new THREE.Group();scene.add(particles);
+  const particleCount=weather===0?0:weather===1?260:weather===2?520:420;
+  const particleGeo=new THREE.BufferGeometry(),positions=new Float32Array(1500*3);
+  for(let i=0;i<1500;i++){positions[i*3]=Math.random()*W;positions[i*3+1]=Math.random()*H;positions[i*3+2]=20+Math.random()*160}
+  particleGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  const particleMat=new THREE.PointsMaterial({color:0xd8eef1,size:weather===3?2.1:1.2,transparent:true,opacity:.48,depthWrite:false});
+  const rain=new THREE.Points(particleGeo,particleMat);particles.add(rain);rain.visible=false;
+  document.getElementById('dayToggle').onclick=()=>{night=!night;scene.background.set(night?0x07121f:0x102b37);scene.fog.color.set(night?0x07121f:0x102b37);hemi.intensity=night?.48:1.7;sun.intensity=night?.35:3;fill.intensity=night?.45:1.45;rim.intensity=night?150:95;document.getElementById('lightLabel').textContent='نور: '+(night?'شب':'روز');document.getElementById('dayToggle').classList.toggle('active',night)};
+  document.getElementById('weatherToggle').onclick=()=>{weather=(weather+1)%4;rain.visible=weather>=2;particleMat.color.set(weather===3?0xeaf7ff:0x9bd5ed);particleMat.size=weather===3?2.2:1.1;particleMat.opacity=weather===1?.13:.55;scene.fog.density=weather===1?.0011:.00042;document.getElementById('weatherToggle').textContent='☁ هوا: '+weatherNames[weather];document.getElementById('weatherLabel').textContent='آب‌وهوا: '+weatherNames[weather]};
+  const mini=document.getElementById('miniMap'),mx=mini.getContext('2d');
+  window.risk3DUpdateHUD=(territories)=>{
+   mx.clearRect(0,0,264,168);mx.fillStyle='#0a2630';mx.fillRect(0,0,264,168);mx.strokeStyle='#6b9b9b';mx.strokeRect(4,4,256,160);
+   for(const el of svgDoc.querySelectorAll('path[data-index]')){const i=+el.dataset.index,x=+el.dataset.cx,y=+el.dataset.cy,t=territories[i];if(!t)continue;mx.fillStyle='#'+(t.owner>=0?palette[t.owner%palette.length]:0x778477).toString(16).padStart(6,'0');mx.beginPath();mx.arc(x/ W*264,y/H*168,3.7,0,Math.PI*2);mx.fill()}
+   for(const g of armyGroups){if(!g)continue;const t=territories[g.userData.index],n=t?.army||0;const count=Math.min(6,n);g.userData.models.forEach((m,k)=>m.visible=k<count);g.userData.tank.visible=n>=8;g.userData.badge.material.map.dispose();g.userData.badge.material.map=makeBadgeTexture(String(n));g.userData.badge.material.needsUpdate=true;g.children.forEach(o=>{if(o.material===unitMat)o.material.color.setHex(t?.owner>=0?palette[t.owner]:0xbfc9c9)});g.userData.models.forEach(m=>m.children[0].material.color.setHex(t?.owner>=0?palette[t.owner]:0xbfc9c9));}
   };
-  let raf=0;
-  const animate=()=>{raf=requestAnimationFrame(animate);boardGroup.rotation.z=Math.sin(performance.now()*.00018)*.0015;renderer.render(scene,camera)};
-  animate();
-  window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);resizeObserver.disconnect();renderer.dispose();},{once:true});
-  if(window.RISK_TERRITORIES)window.updateRisk3D(window.RISK_TERRITORIES);
+  function makeBadgeTexture(value){const c=document.createElement('canvas');c.width=128;c.height=64;const x=c.getContext('2d');x.fillStyle='#08131ddd';x.strokeStyle='#f0d18b';x.lineWidth=5;x.beginPath();x.roundRect(4,4,120,56,16);x.fill();x.stroke();x.fillStyle='#fff';x.font='bold 34px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(value,64,33);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+  const sparks=new THREE.Group();scene.add(sparks);let battleTimer=0;
+  window.risk3DBattle=(a,b,captured)=>{const src=armyGroups[a],dst=armyGroups[b];if(!src||!dst)return;const start=src.position.clone(),end=dst.position.clone();const beamGeo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(start.x,start.y,28),new THREE.Vector3(end.x,end.y,28)]);const beam=new THREE.Line(beamGeo,new THREE.LineBasicMaterial({color:0xff9d55,transparent:true,opacity:.95}));sparks.add(beam);const flash=document.getElementById('cinemaFlash');flash.style.transition='opacity .12s';flash.style.opacity='.9';setTimeout(()=>flash.style.opacity='0',180);setTimeout(()=>{sparks.remove(beam);beamGeo.dispose();beam.material.dispose()},850);if(captured){dst.scale.setScalar(1.2);setTimeout(()=>dst.scale.setScalar(1),450)}};
+  let raf=0,last=0;
+  const animate=now=>{raf=requestAnimationFrame(animate);const dt=Math.min(.05,(now-last)/1000||0);last=now;if(weather>=2){const p=particleGeo.attributes.position;for(let i=0;i<1500;i++){p.array[i*3+1]+=weather===2?dt*145:dt*42;p.array[i*3]+=weather===2?-dt*18:0;if(p.array[i*3+1]>H){p.array[i*3+1]=0;p.array[i*3]=Math.random()*W}}p.needsUpdate=true}renderer.render(scene,camera)};
+  const resize=()=>{const w=Math.max(1,board.clientWidth),h=Math.max(1,board.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(board);resize();
+  window.risk3DUpdateHUD(window.RISK_TERRITORIES||[]);
+  window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);renderer.dispose()},{once:true});
   canvas.dataset.ready='true';
- }catch(err){
-  console.error('3D map failed:',err);
-  canvas.dataset.error='true';
-  const fallback=document.createElement('div');fallback.textContent='نمای سه‌بعدی بارگذاری نشد؛ اتصال اینترنت را بررسی کن.';
-  fallback.style.cssText='position:absolute;z-index:2;inset:auto 10px 10px;background:#07131ddd;color:#ffd98b;padding:6px 10px;border-radius:8px;font:11px Tahoma';
-  board.appendChild(fallback);
- }
+ }catch(err){console.error('RISK cinematic 3D:',err);canvas.dataset.error='true';const f=document.createElement('div');f.textContent='نمای سه‌بعدی بارگذاری نشد؛ اتصال اینترنت را بررسی کن.';f.style.cssText='position:absolute;z-index:9;bottom:12px;right:12px;background:#07131dee;color:#ffd98b;padding:7px 10px;border-radius:8px;font:11px Tahoma';board.appendChild(f)}
 })();
 </script></body></html>
