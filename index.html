@@ -225,7 +225,7 @@ document.getElementById('begin').onclick=()=>{document.getElementById('start').s
 document.getElementById('new').onclick=()=>{newGame()};
 document.getElementById('undo').onclick=()=>{if(busy)return;chess.undo();if(chess.turn()==='b')chess.undo();selected=null;legal=[];redraw()};
 document.getElementById('flip').onclick=()=>{flipped=!flipped;board.rotation.y=flipped?Math.PI:0};
-function resize(){let w=host.clientWidth,h=host.clientHeight,aspect=w/h;if(aspect>1){camera.left=-6.3*aspect;camera.right=6.3*aspect;camera.top=6.3;camera.bottom=-6.3}else{camera.left=-6.3;camera.right=6.3;camera.top=6.3/aspect;camera.bottom=-6.3/aspect}camera.updateProjectionMatrix();renderer.setSize(w,h)}
+function resize(){let w=host.clientWidth,h=host.clientHeight,aspect=w/h;const half=5.55;if(aspect>1){camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half}else{camera.left=-half;camera.right=half;camera.top=half/aspect;camera.bottom=-half/aspect}camera.updateProjectionMatrix();renderer.setSize(w,h)}
 window.addEventListener('resize',resize);resize();renderPieces();updateStatus();
 const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();for(const g of pieces.values()){if(!g.userData.restY)g.userData.restY=g.position.y;g.position.y=g.userData.restY+Math.sin(t*2.1+g.userData.phase)*.018; if(!busy)g.rotation.y=Math.sin(t*1.15+g.userData.phase)*.018;}renderer.render(scene,camera)}animate();
 </script>
