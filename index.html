@@ -36,16 +36,17 @@ async function buildMap(){
   path.setAttribute('class','territory-shape');path.setAttribute('data-territory',i);
   path.setAttribute('fill',palette[t.cont]||'#b9b08c');land.appendChild(path);
  });
- // Draw only the classic sea-crossing links; land borders are already visible on the map.
+ // Sea passages from the classic Risk board, including routes within one continent.
+ const seaPairs=[['AL','KA'],['GR','IC'],['IC','GB'],['WEU','NAF'],['BR','NAF'],['EAf','MAD'],['SEa','ID'],['ID','NG'],['NG','WA'],['NG','EAu'],['WA','EAu'],['KA','JA']];
  const routes=new Set();
- T.forEach((t,i)=>t.neighbors.forEach(j=>{
-  if(t.cont===T[j].cont)return;
+ seaPairs.forEach(([aId,bId])=>{
+  const i=ids.indexOf(aId),j=ids.indexOf(bId);if(i<0||j<0||!T[i]||!T[j])return;
   const key=[Math.min(i,j),Math.max(i,j)].join('-');if(routes.has(key))return;routes.add(key);
-  const a=t,b=T[j],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+  const a=T[i],b=T[j],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
   const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
   const bend=Math.min(34,len*.12),qx=mx-dy/len*bend,qy=my+dx/len*bend;
   links.insertAdjacentHTML('beforeend','<path class="sea-route" data-from="'+i+'" data-to="'+j+'" d="M '+a.x+' '+a.y+' Q '+qx+' '+qy+' '+b.x+' '+b.y+'"/>');
- }));
+ });
  T.forEach((t,i)=>nodes.insertAdjacentHTML('beforeend','<g class="territory" id="territory-'+i+'" data-id="'+i+'"><circle class="halo" r="13" cx="'+t.x+'" cy="'+t.y+'"/><circle class="token" r="9.5" cx="'+t.x+'" cy="'+t.y+'" fill="#506477"/><circle class="inner" r="6.3" cx="'+t.x+'" cy="'+t.y+'"/><text class="num" x="'+t.x+'" y="'+(t.y+.5)+'">'+t.army+'</text></g>'));
  nodes.querySelectorAll('.territory').forEach(el=>el.addEventListener('click',()=>select(+el.dataset.id)));
  land.querySelectorAll('.territory-shape').forEach(el=>el.addEventListener('click',()=>select(+el.dataset.territory)));
