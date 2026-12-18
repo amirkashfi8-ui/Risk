@@ -60,7 +60,8 @@ const inner=new THREE.Mesh(new THREE.BoxGeometry(9.88,.14,9.88),mat(0x171a20,.65
 const files='abcdefgh';let chess=new Chess(), pieces=new Map(), selected=null, legal=[], flipped=false, waitingPromotion=null, busy=false;
 function pieceGroup(type,color){
  const g=new THREE.Group(), pers=color==='w';
- const armor=pers?gold:bronze, cloth=pers?blue:red, face=pers?skin:greekSkin;\n const livingGlow=pers?0x182b48:0x351b20; cloth.emissive=new THREE.Color(livingGlow); cloth.emissiveIntensity=.16;
+ const armor=pers?gold:bronze, cloth=pers?blue:red, face=pers?skin:greekSkin;
+ const livingGlow=pers?0x182b48:0x351b20; cloth.emissive=new THREE.Color(livingGlow); cloth.emissiveIntensity=.16;
  const trim=pers?mat(0xc7b58b,.78,.22):mat(0xd7c4a0,.72,.25);
  const darkCloth=pers?mat(0x192b46,.35):mat(0x3d252b,.3);
  const metal=pers?mat(0x9e927d,.8,.24):mat(0xb7bdc7,.8,.25);
