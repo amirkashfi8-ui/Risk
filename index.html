@@ -357,7 +357,7 @@ $('start').onclick=startGame;$('resume').onclick=()=>{if(!loadGame())toast('با
   <button class="mr-back" id="mrBack">← بازگشت به RISK</button>
  </div>
  <div id="mrMessage">مسیر را طی کن؛ برای هدایت، صفحه را به چپ و راست لمس و حرکت بده.</div>
- <div class="mr-bottom"><small>کنترل لمسی: کشیدن انگشت به چپ و راست<br>فیزیک واقعی · برخورد توپ‌ها · سقوط و شتاب</small><div class="mr-controls"><button id="mrLeft">◀</button><button id="mrRight">▶</button><button id="mrPause">Ⅱ</button></div></div>
+ <div class="mr-bottom"><small>کنترل لمسی: کشیدن انگشت به چپ و راست<br>فیزیک واقعی · HDRI رایگان CC0 از Poly Haven</small><div class="mr-controls"><button id="mrLeft">◀</button><button id="mrRight">▶</button><button id="mrPause">Ⅱ</button></div></div>
  <div id="mrStart"><div class="mr-card"><h2>MARBLE RUSH</h2><p>مسابقه توپ‌های شیشه‌ای در یک مسیر مرتفع و پرپیچ‌وخم. با رقیبان رقابت کن، از موانع عبور کن و به خط پایان برس.</p><p style="font-size:10px">نسخه آغازین · مسابقه سه‌بعدی فیزیکی · مناسب موبایل</p><button id="mrPlay">شروع مسابقه</button></div></div>
  <div id="mrFinish"><div class="mr-card"><h2 id="mrFinishTitle">مسابقه تمام شد</h2><p id="mrFinishText"></p><button id="mrAgain">مسابقه دوباره</button><button id="mrReturn" style="background:linear-gradient(135deg,#34485c,#152334)">بازگشت به RISK</button></div></div>
 </section>
@@ -371,11 +371,11 @@ $('start').onclick=startGame;$('resume').onclick=()=>{if(!loadGame())toast('با
  $('openMarble').addEventListener('click',open);$('openMarbleFromSetup').addEventListener('click',open);$('mrBack').addEventListener('click',back);$('mrReturn').addEventListener('click',back);
  try{
   const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-  const CANNON=await import('https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js');
+  const CANNON=await import('https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js');\n  const {RGBELoader}=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/RGBELoader.js');
   const V=(x,y,z)=>new THREE.Vector3(x,y,z);
   function setup(){
    if(renderer){renderer.dispose();renderer=null}
-   scene=new THREE.Scene();scene.background=new THREE.Color(0x071321);scene.fog=new THREE.FogExp2(0x071321,.006);
+   scene=new THREE.Scene();scene.background=new THREE.Color(0x071321);scene.fog=new THREE.FogExp2(0x071321,.006);scene.environmentIntensity=.72;
    camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,1800);
    renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
    renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
