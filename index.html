@@ -4,37 +4,33 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#11131b"><title>شطرنج | نبرد امپراتوری‌ها</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07090d;color:#f0f0ed;font-family:Tahoma,Arial,sans-serif;touch-action: manipulation}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#171115;color:#eee8d8;font-family:Georgia,Tahoma,serif;touch-action:manipulation}
 #game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
-#hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:12px;gap:8px}
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.panel{pointer-events:auto;background:rgba(17,21,29,.94);border:1px solid #6d6250;border-radius:13px;padding:9px 12px;box-shadow:0 5px 22px #0008;backdrop-filter:blur(8px)}
-.brand{font-weight:bold;font-size:15px;color:#d8c49a}.sub{font-size:10px;color:#aaa69c;margin-top:4px}
-#status{font-size:12px;max-width:52vw;text-align:center;line-height:1.7}
-.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;pointer-events:auto}
-button,select{background:linear-gradient(180deg,#30343c,#171a20);color:#f0eadc;border:1px solid #9b8765;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:bold}
-button:active{transform:scale(.97)}button.secondary{background:#252b35;border-color:#59616e}
-#start{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#171b22 0,#050609 78%);padding:20px}
-.startbox{width:min(440px,100%);background:#11141a;border:1px solid #76694f;border-radius:20px;padding:24px;text-align:center;box-shadow:0 18px 70px #000b}
-.startbox h1{font-size:25px;margin:0;color:#d9c9a7}.startbox p{font-size:13px;line-height:2;color:#b5b0a7}.startbox button{width:100%;margin-top:10px;padding:14px;font-size:15px}
-#hint{font-size:10px;color:#aaa394;text-align:center;text-shadow:0 2px 4px #000}
-#promotion{display:none;position:fixed;z-index:4;inset:0;background:#0009;align-items:center;justify-content:center}
-#promotion .panel{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-@media(min-width:700px){.brand{font-size:18px}#status{font-size:14px}}
+#hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 13px calc(env(safe-area-inset-bottom,0px) + 12px);gap:8px}
+.playerbar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:linear-gradient(110deg,rgba(207,187,139,.97),rgba(239,222,174,.96) 45%,rgba(190,166,117,.97));border:2px solid #80683c;border-radius:8px;color:#2a2115;box-shadow:0 4px 14px #0009,inset 0 0 0 2px #f4e5bb,inset 0 0 18px #8e7547}
+.playername{display:flex;align-items:center;gap:10px;min-width:0}.playername b{display:block;font-size:15px;letter-spacing:.3px}.playername small{display:block;font:11px Tahoma,sans-serif;color:#55462e;margin-top:4px;max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:13px;height:13px;border-radius:50%;display:block;box-shadow:0 0 0 3px #5d4c32,0 0 0 5px #d8c18c}.dot.greek{background:#a6a7a5}.dot.persian{background:#a52d20}.toptools,.bottomtools{display:flex;align-items:center;gap:7px}.brandmark{text-align:center;color:#e8d6a8;text-shadow:0 3px 4px #000,0 0 16px #b58b4b;font:bold 24px Georgia,serif;letter-spacing:4px;pointer-events:none;margin-top:2px}
+#status{font:11px Tahoma,sans-serif}#hint{font:11px Tahoma,sans-serif;color:#f1dfb5;text-align:center;text-shadow:0 2px 4px #000;margin-bottom:8px;pointer-events:none}.bottomhud{pointer-events:none}
+button,select{pointer-events:auto;background:linear-gradient(#f0dfb0,#b99d65);color:#2c2114;border:1px solid #80663a;border-radius:5px;padding:9px 11px;font:bold 12px Tahoma,Arial,sans-serif;box-shadow:inset 0 0 0 1px #fff0c6,0 2px 6px #0008}button:active{transform:scale(.97)}button.mini{min-width:43px;padding:10px 12px;font-size:12px}
+#start{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#3b2a25 0,#100d10 78%);padding:20px}.startbox{width:min(440px,100%);background:linear-gradient(145deg,#e4d1a1,#a98c55);color:#2b2115;border:3px double #6f5630;border-radius:8px;padding:24px;text-align:center;box-shadow:0 18px 70px #000d,inset 0 0 25px #fff4}.startbox h1{font-size:25px;margin:0;color:#3b2a19}.startbox p{font:13px/2 Tahoma,sans-serif;color:#51412a}.startbox button{width:100%;margin-top:10px;padding:14px;font-size:15px}
+#promotion{display:none;position:fixed;z-index:4;inset:0;background:#0009;align-items:center;justify-content:center}#promotion .panel{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+@media(min-width:700px){.brandmark{font-size:30px}.playername b{font-size:18px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","chess.js":"https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js"}}</script>
 </head>
 <body>
 <div id="game"></div>
 <div id="hud">
- <div class="top">
-  <div class="panel"><div class="brand">PERSIAN CHESS</div><div class="sub">نبرد ایران هخامنشی و یونان</div></div>
-  <div class="panel" id="status">برای شروع، بازی جدید را بزن</div>
-  <div class="panel"><select id="level" aria-label="درجه سختی"><option value="1">هوش مصنوعی: آسان</option><option value="2" selected>هوش مصنوعی: متوسط</option><option value="3">هوش مصنوعی: سخت</option></select></div>
+ <div class="playerbar topbar">
+  <div class="playername"><span class="dot greek"></span><div><b>ارتش یونان</b><small>CPU · <span id="status">نوبت ایران</span></small></div></div>
+  <div class="toptools"><select id="level" aria-label="درجه سختی"><option value="1">آسان</option><option value="2" selected>متوسط</option><option value="3">سخت</option></select><button id="new" class="mini">منو</button></div>
  </div>
- <div><div id="hint">مهره را لمس کن، سپس خانه مقصد را انتخاب کن</div>
- <div class="controls">
-  <button id="new">بازی جدید</button><button class="secondary" id="undo">برگشت حرکت</button><button class="secondary" id="flip">چرخش صفحه</button>
- </div></div>
+ <div class="brandmark">PERSIAN <span>CHESS</span></div>
+ <div class="bottomhud"><div id="hint">مهره را انتخاب کن و خانه مقصد را لمس کن</div>
+  <div class="playerbar bottombar"><div class="playername"><span class="dot persian"></span><div><b>ارتش ایران · شما</b><small>فرمانده هخامنشی</small></div></div>
+   <div class="bottomtools"><button id="undo" class="mini">↶</button><button id="flip" class="mini">چرخش</button></div>
+  </div>
+ </div>
 </div>
 <div id="start"><div class="startbox"><div style="font-size:42px;margin-bottom:8px">♜ ⚔ ♞</div><h1>نبرد امپراتوری‌ها</h1><p>شطرنج سه‌بعدی با جنگجویان ایران هخامنشی در برابر یونان باستان.<br>تو فرمانده ارتش ایران هستی؛ هوش مصنوعی ارتش یونان را هدایت می‌کند.</p><button id="begin">شروع نبرد</button><p style="font-size:10px">نمای بالا · کنترل لمسی · قوانین استاندارد شطرنج</p></div></div>
 <div id="promotion"><div class="panel"><b style="width:100%;text-align:center">ارتقای سرباز</b><button data-piece="q">وزیر</button><button data-piece="r">رخ</button><button data-piece="b">فیل</button><button data-piece="n">اسب</button></div></div>
@@ -44,14 +40,14 @@ import {Chess} from 'chess.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const host=document.getElementById('game'), statusEl=document.getElementById('status');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x080a0e);
-const camera=new THREE.OrthographicCamera(-6.3,6.3,6.3,-6.3,.1,100);camera.position.set(0,20,5.5);camera.lookAt(0,0,0);
+const camera=new THREE.PerspectiveCamera(34,1,.1,150);camera.position.set(0,17.5,12.5);camera.lookAt(0,0,0);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xf4f4f0,0x171a20,1.8));
 const sun=new THREE.DirectionalLight(0xffffff,3.4);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-11;sun.shadow.camera.right=11;sun.shadow.camera.top=11;sun.shadow.camera.bottom=-11;sun.shadow.bias=-0.00025;scene.add(sun);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x080a0e,roughness:.92}));floor.rotation.x=-Math.PI/2;floor.position.y=-.18;floor.receiveShadow=true;scene.add(floor);
+const woodCanvas=document.createElement('canvas');woodCanvas.width=1024;woodCanvas.height=1024;const wx=woodCanvas.getContext('2d');wx.fillStyle='#241719';wx.fillRect(0,0,1024,1024);for(let y=0;y<1024;y+=128){wx.fillStyle=y%256?'#302022':'#1d1418';wx.fillRect(0,y,1024,126);wx.strokeStyle='#100c10';wx.lineWidth=3;wx.beginPath();wx.moveTo(0,y+127);wx.lineTo(1024,y+127);wx.stroke();for(let j=0;j<90;j++){let yy=y+Math.random()*124;wx.strokeStyle='rgba(150,105,72,'+(Math.random()*.12)+')';wx.lineWidth=1+Math.random()*2;wx.beginPath();wx.moveTo(0,yy);wx.bezierCurveTo(300,yy-8,700,yy+8,1024,yy);wx.stroke()}}const woodTex=new THREE.CanvasTexture(woodCanvas);woodTex.wrapS=woodTex.wrapT=THREE.RepeatWrapping;woodTex.repeat.set(7,7);woodTex.colorSpace=THREE.SRGBColorSpace;const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({map:woodTex,roughness:.78}));floor.rotation.x=-Math.PI/2;floor.position.y=-.18;floor.receiveShadow=true;scene.add(floor);
 const board=new THREE.Group();scene.add(board);
 const mat=(c,metal=0,rough=.55)=>new THREE.MeshStandardMaterial({color:c,metalness:metal,roughness:rough});
-const dark=mat(0x101318,.25,.72), light=mat(0xf0f0ec,.05,.82), gold=mat(0x9c8359,.72,.28), blue=mat(0x263f70,.45), red=mat(0x632f36,.3), bronze=mat(0x85817a,.7,.3), skin=mat(0xc49b7b), greekSkin=mat(0xb99c82), black=mat(0x252a33,.4), white=mat(0xd8d2c5,.2);
+const dark=mat(0x414247,.18,.78), light=mat(0xc9c9c4,.08,.82), gold=mat(0x9c8359,.72,.28), blue=mat(0x263f70,.45), red=mat(0x632f36,.3), bronze=mat(0x85817a,.7,.3), skin=mat(0xc49b7b), greekSkin=mat(0xb99c82), black=mat(0x252a33,.4), white=mat(0xd8d2c5,.2);
 const squareGeo=new THREE.BoxGeometry(1.16,.16,1.16);
 for(let r=0;r<8;r++)for(let c=0;c<8;c++){let m=new THREE.Mesh(squareGeo,(r+c)%2?dark:light);m.position.set((c-3.5)*1.2,0,(r-3.5)*1.2);m.receiveShadow=true;m.userData={square:String.fromCharCode(97+c)+(8-r)};board.add(m);
  const inset=new THREE.Mesh(new THREE.BoxGeometry(1.08,.025,1.08),mat((r+c)%2?0x555963:0xd8d8d2,.03));inset.position.set((c-3.5)*1.2,.09,(r-3.5)*1.2);board.add(inset);
@@ -283,7 +279,7 @@ document.getElementById('begin').onclick=()=>{document.getElementById('start').s
 document.getElementById('new').onclick=()=>{newGame()};
 document.getElementById('undo').onclick=()=>{if(busy)return;chess.undo();if(chess.turn()==='b')chess.undo();selected=null;legal=[];redraw()};
 document.getElementById('flip').onclick=()=>{flipped=!flipped;board.rotation.y=flipped?Math.PI:0};
-function resize(){let w=host.clientWidth,h=host.clientHeight,aspect=w/h;const half=5.25;if(aspect>1){camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half}else{camera.left=-half;camera.right=half;camera.top=half/aspect;camera.bottom=-half/aspect}camera.updateProjectionMatrix();renderer.setSize(w,h)}
+function resize(){let w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.fov=w>h?31:34;camera.position.set(0,17.5,12.5);camera.lookAt(0,0,0);camera.updateProjectionMatrix();renderer.setSize(w,h)}
 window.addEventListener('resize',resize);resize();renderPieces();updateStatus();loadHumanArmies();
 const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();for(const g of pieces.values()){if(!g.userData.restY)g.userData.restY=g.position.y;g.position.y=g.userData.restY+Math.sin(t*2.1+g.userData.phase)*.018; if(!busy)g.rotation.y=Math.sin(t*1.15+g.userData.phase)*.018;}renderer.render(scene,camera)}animate();
 </script>
