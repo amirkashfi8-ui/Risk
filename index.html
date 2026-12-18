@@ -365,7 +365,7 @@ $('start').onclick=startGame;$('resume').onclick=()=>{if(!loadGame())toast('با
 (async()=>{
  const $=id=>document.getElementById(id);
  const entry=$('marbleRush'),canvas=$('marbleCanvas'),app=$('app'),modal=$('modal');
- let priorModalDisplay='',active=false,paused=false,raf=0,renderer,scene,camera,world,balls=[],trackSegments=[],player,clock,steer=0,pointerDown=null,finished=false;
+ let priorModalDisplay='',active=false,paused=false,raf=0,renderer,scene,camera,world,balls=[],trackSegments=[],player,clock,steer=0,pointerDown=null,finished=false,samples=[];
  const open=()=>{priorModalDisplay=modal.style.display;app.style.display='none';modal.style.display='none';entry.style.display='block';$('mrStart').style.display='grid';$('mrFinish').style.display='none';};
  const back=()=>{stop();entry.style.display='none';app.style.display='';modal.style.display=priorModalDisplay;};
  $('openMarble').addEventListener('click',open);$('openMarbleFromSetup').addEventListener('click',open);$('mrBack').addEventListener('click',back);$('mrReturn').addEventListener('click',back);
@@ -396,7 +396,7 @@ $('start').onclick=startGame;$('resume').onclick=()=>{if(!loadGame())toast('با
    const railMat=new THREE.MeshStandardMaterial({color:0x8db7c7,metalness:.88,roughness:.2});
    const glowMat=new THREE.MeshStandardMaterial({color:0x23c9df,emissive:0x087d9a,emissiveIntensity:1.5,metalness:.5,roughness:.24});
    const points=[V(0,22,0),V(0,19,-34),V(15,14,-67),V(37,8,-96),V(48,4,-128),V(35,0,-160),V(4,-5,-188),V(-28,-11,-218),V(-45,-15,-252),V(-28,-19,-285),V(8,-23,-316),V(42,-28,-348),V(55,-34,-382),V(34,-39,-414),V(0,-43,-446)];
-   const curve=new THREE.CatmullRomCurve3(points);const samples=curve.getPoints(260);const width=13,thick=1.25,railH=2.2;
+   const curve=new THREE.CatmullRomCurve3(points);samples=curve.getPoints(260);const width=13,thick=1.25,railH=2.2;
    const basisFor=(dir)=>{const tangent=dir.clone().normalize(),side=new THREE.Vector3().crossVectors(tangent,V(0,1,0)).normalize();if(side.length()<.1)side.set(1,0,0);const up=new THREE.Vector3().crossVectors(side,tangent).normalize();const m=new THREE.Matrix4().makeBasis(side,up,tangent);return {side,up,quat:new THREE.Quaternion().setFromRotationMatrix(m)}};
    for(let i=0;i<samples.length-1;i++){
     const a=samples[i],b=samples[i+1],d=b.clone().sub(a),len=d.length(),mid=a.clone().add(b).multiplyScalar(.5),basis=basisFor(d);
