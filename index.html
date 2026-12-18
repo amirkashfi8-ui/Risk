@@ -178,10 +178,10 @@ button:disabled{filter:saturate(.35);opacity:.42}
 #risk3d{z-index:0;pointer-events:none}
 #mapAtmosphere,#landmasses,#mapLabels,#connections,#nodes{opacity:0!important;pointer-events:none!important}
 </style></head><body><div id="app">
-<header><div class="brand"><div class="crest">♜</div><div><h1>RISK · WORLD DOMINATION</h1><div class="sub">GLOBAL STRATEGY COMMAND · CLASSIC RULESET</div></div></div><div class="stats"><div class="stat">دور <b id="round">۱</b></div><div class="stat">قلمرو <b id="owned">۰</b></div><div class="stat">نیرو <b id="reserve">۰</b></div></div></header>
+<header><div class="brand"><div class="crest">♜</div><div><h1>RISK · WORLD DOMINATION</h1><div class="sub">GLOBAL STRATEGY COMMAND · CLASSIC RULESET</div></div></div><div class="stats"><button id="openMarble" class="marble-entry">◉ MARBLE RUSH</button><div class="stat">دور <b id="round">۱</b></div><div class="stat">قلمرو <b id="owned">۰</b></div><div class="stat">نیرو <b id="reserve">۰</b></div></div></header>
 <main><section id="board"><div id="boardTopbar"><span class="tag">WORLD MAP · 42 TERRITORIES</span><span class="tag" id="turnTag">آماده‌سازی</span></div><div class="boardTop"><canvas id="risk3d" aria-label="نمای سه‌بعدی نقشه"></canvas><div id="cinemaHud"><button id="camReset">◎ زاویه اصلی</button><button id="dayToggle">☼ روز / شب</button><button id="weatherToggle">☁ هوا: صاف</button></div><div id="cameraReadout">CAM: FREE ORBIT · 360°</div><canvas id="miniMap" width="264" height="168"></canvas><div id="cinemaStatus"><span id="weatherLabel">آب‌وهوا: صاف</span><span id="lightLabel">نور: روز</span><span>قلمروها: ۴۲</span></div><div id="cinemaFlash"></div><svg id="map" class="map" viewBox="0 0 749.81909 519.06781" preserveAspectRatio="xMidYMid meet"><defs><radialGradient id="oceanGlow"><stop offset="0" stop-color="#285b63"/><stop offset=".62" stop-color="#153642"/><stop offset="1" stop-color="#091923"/></radialGradient><pattern id="oceanGrid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#8bd6d0" stroke-opacity=".075" stroke-width=".7"/><circle cx="0" cy="0" r="1.2" fill="#b5ece5" fill-opacity=".12"/></pattern><filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="mapAtmosphere"><rect width="749.819" height="519.068" fill="url(#oceanGlow)"/><rect width="749.819" height="519.068" fill="url(#oceanGrid)"/><g fill="none" stroke="#9be5df" stroke-opacity=".10"><ellipse cx="375" cy="260" rx="340" ry="225"/><ellipse cx="375" cy="260" rx="285" ry="185"/><path d="M20 260H730M375 10V510"/></g><text x="375" y="28" fill="#bde6df" fill-opacity=".23" font-size="12" font-weight="800" text-anchor="middle" letter-spacing="5">GLOBAL THEATER OF WAR</text></g><g id="landmasses"></g><g id="mapLabels" pointer-events="none" fill="#f3e5bd" fill-opacity=".34" font-size="12" font-weight="900" letter-spacing="2" text-anchor="middle"><text x="170" y="205">NORTH AMERICA</text><text x="265" y="395">SOUTH AMERICA</text><text x="405" y="170">EUROPE</text><text x="390" y="360">AFRICA</text><text x="585" y="215">ASIA</text><text x="650" y="465">OCEANIA</text></g><g id="connections"></g><g id="nodes"></g></svg></div><div id="boardHint">قلمرو را انتخاب کن · در حمله ابتدا مبدأ و سپس مقصد را لمس کن</div><div id="commandDock"><div class="dockLabel"><span>فرماندهی میدان نبرد</span><small>TACTICAL CONTROLS</small></div><div class="actions"><button id="deploy"><span class="btnGlyph">♟</span><span>استقرار نیرو</span></button><button id="attack"><span class="btnGlyph">⚔</span><span>حمله</span></button><button id="fortify"><span class="btnGlyph">⇄</span><span>جابه‌جایی</span></button><button id="end"><span class="btnGlyph">⏭</span><span>پایان نوبت ←</span></button><button id="trade"><span class="btnGlyph">♜</span><span>کارت‌ها</span></button><button id="save"><span class="btnGlyph">◈</span><span>ذخیره</span></button></div></div><div id="toast" class="toast"></div></section>
 <aside id="side"><div class="panel"><div class="turn"><div class="turnName"><i class="dot" id="turnDot"></i> <span id="turnPlayer">فرمانده</span></div><span class="phase" id="phase">آماده‌سازی</span></div><div class="hint" id="turnInfo">برای آغاز بازی، تنظیمات را انتخاب کن.</div></div><div class="panel"><h2>فرماندهان</h2><div class="players" id="players"></div></div><div class="panel"><h2>قلمرو انتخاب‌شده</h2><div class="detail" id="detail">هنوز قلمرویی انتخاب نشده است.</div></div><div class="panel"><h2>کارت‌های قلمرو <span id="cardCount"></span></h2><div class="cardrow" id="cards"></div><div class="hint">با فتح حداقل یک قلمرو در هر نوبت، یک کارت دریافت می‌کنی.</div></div><div class="panel"><h2>گزارش نبردها</h2><div class="log" id="log"><div>ستاد فرماندهی آماده است.</div></div></div></aside></main><footer><div class="legend" id="legend"></div><div>RISK ENGINE · CLASSIC 42 · MAP: GR0GMINT (CC BY-SA 3.0 / GFDL)</div></footer></div>
-<div id="modal"><div class="dialog" id="setup"><h2>WORLD DOMINATION</h2><p>نبرد جهانی بر اساس قوانین کلاسیک ریسک. تعداد فرماندهان، تعداد بازیکنان انسانی و شیوه بازی را انتخاب کن.</p><div class="setupGrid"><label class="field">تعداد کل فرماندهان<select id="total"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><label class="field">بازیکنان انسانی<select id="humans"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="field">درجه هوش مصنوعی<select id="difficulty"><option value="easy">آسان</option><option value="normal" selected>متوسط</option><option value="hard">سخت</option></select></label><label class="field">شیوه بازی<select id="mode"><option value="classic" selected>قوانین کلاسیک</option><option value="quick">شروع سریع</option></select></label></div><button class="gold wide" id="start">شروع جنگ جهانی</button><button class="wide" id="resume">ادامه بازی ذخیره‌شده</button><p style="font-size:9px">در حالت چندنفره محلی، بازیکنان به نوبت از همین دستگاه استفاده می‌کنند. هیچ پرداخت واقعی در بازی وجود ندارد.</p></div><div class="dialog hidden" id="battle"><h2>گزارش درگیری</h2><p id="battleText"></p><div class="battleDice" id="diceA"></div><div style="text-align:center;color:#aebdc4;font-size:10px">مهاجم در برابر مدافع</div><div class="battleDice" id="diceD"></div><button class="gold wide" id="battleOk">ادامه عملیات</button></div><div class="dialog hidden" id="gameover"><h2>پیروزی نهایی</h2><p id="winnerText"></p><button class="gold wide" id="newGame">بازی جدید</button></div></div>
+<div id="modal"><div class="dialog" id="setup"><h2>WORLD DOMINATION</h2><button id="openMarbleFromSetup" class="marble-entry setup-entry">◉ ورود به MARBLE RUSH</button><p>نبرد جهانی بر اساس قوانین کلاسیک ریسک. تعداد فرماندهان، تعداد بازیکنان انسانی و شیوه بازی را انتخاب کن.</p><div class="setupGrid"><label class="field">تعداد کل فرماندهان<select id="total"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><label class="field">بازیکنان انسانی<select id="humans"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="field">درجه هوش مصنوعی<select id="difficulty"><option value="easy">آسان</option><option value="normal" selected>متوسط</option><option value="hard">سخت</option></select></label><label class="field">شیوه بازی<select id="mode"><option value="classic" selected>قوانین کلاسیک</option><option value="quick">شروع سریع</option></select></label></div><button class="gold wide" id="start">شروع جنگ جهانی</button><button class="wide" id="resume">ادامه بازی ذخیره‌شده</button><p style="font-size:9px">در حالت چندنفره محلی، بازیکنان به نوبت از همین دستگاه استفاده می‌کنند. هیچ پرداخت واقعی در بازی وجود ندارد.</p></div><div class="dialog hidden" id="battle"><h2>گزارش درگیری</h2><p id="battleText"></p><div class="battleDice" id="diceA"></div><div style="text-align:center;color:#aebdc4;font-size:10px">مهاجم در برابر مدافع</div><div class="battleDice" id="diceD"></div><button class="gold wide" id="battleOk">ادامه عملیات</button></div><div class="dialog hidden" id="gameover"><h2>پیروزی نهایی</h2><p id="winnerText"></p><button class="gold wide" id="newGame">بازی جدید</button></div></div>
 <script>
 (()=>{
 const C=[0x4d9ce0,0xe05b55,0xd7b64f,0x6fbd83,0xa67bd1,0xdf8c4c],N=['آبی','قرمز','طلایی','سبز','بنفش','نارنجی'],$=id=>document.getElementById(id);
@@ -325,4 +325,142 @@ $('start').onclick=startGame;$('resume').onclick=()=>{if(!loadGame())toast('با
   window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);renderer.dispose()},{once:true});canvas.dataset.ready='true';animate(0);
  }catch(err){console.error('RISK cinematic 3D:',err);canvas.dataset.error='true';const f=document.createElement('div');f.textContent='خطای سه‌بعدی: '+(err?.message||String(err)).slice(0,180);f.style.cssText='position:absolute;z-index:9;bottom:12px;right:12px;background:#07131dee;color:#ffd98b;padding:7px 10px;border-radius:8px;font:11px Tahoma';board.appendChild(f)}
 })();
-</script></body></html>
+</script>
+<style id="marbleRushStyles">
+.marble-entry{border:1px solid #5ecbd0!important;background:linear-gradient(135deg,#153f50,#101b31)!important;color:#b9fbff!important;border-radius:11px;padding:9px 13px;font:900 11px Tahoma;box-shadow:0 0 16px #00d9ff22,inset 0 1px #fff3!important}
+.setup-entry{width:100%;margin:12px 0 2px;padding:12px}
+#marbleRush{position:fixed;inset:0;z-index:60;display:none;background:#050a12;color:#eef8ff;font-family:Tahoma,sans-serif;overflow:hidden}
+#marbleCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.mr-top{position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:3;pointer-events:none}
+.mr-brand,.mr-hud,.mr-bottom{background:#07131dd9;border:1px solid #75c9d455;border-radius:13px;backdrop-filter:blur(12px);box-shadow:0 8px 26px #0008}
+.mr-brand{padding:9px 13px}.mr-brand b{display:block;color:#9cf4ff;font-size:14px;letter-spacing:2px}.mr-brand small{color:#9aafbd;font-size:9px;letter-spacing:1.5px}
+.mr-hud{display:flex;gap:14px;padding:9px 13px;font-size:11px;color:#b8d5e0}.mr-hud b{color:#fff;font-size:15px;display:block;margin-top:3px}
+.mr-bottom{position:absolute;bottom:12px;left:12px;right:12px;z-index:3;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mr-bottom small{color:#9bb2c0;font-size:10px;line-height:1.8}
+.mr-controls{display:flex;gap:8px}.mr-controls button,.mr-back{border:1px solid #6ccad4;background:linear-gradient(145deg,#16465a,#101f35);color:#eaffff;border-radius:12px;padding:11px 15px;font-weight:900;min-width:52px;box-shadow:0 4px 12px #0008}
+.mr-controls button:active{transform:scale(.96);background:#267c8a}
+.mr-back{pointer-events:auto;font-size:10px;padding:9px 12px}
+#mrStart{position:absolute;z-index:4;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#102d40a8,#030811e8);padding:20px}
+.mr-card{width:min(440px,94vw);padding:24px;border:1px solid #76d9e080;border-radius:22px;background:linear-gradient(145deg,#142c3ceF,#07111df2);box-shadow:0 25px 90px #000c;text-align:center}
+.mr-card h2{margin:0;color:#a8f4ff;font-size:27px;letter-spacing:3px}.mr-card p{color:#b4c9d4;font-size:12px;line-height:2}
+.mr-card button{border:1px solid #7ce9ee;background:linear-gradient(135deg,#16889a,#3157a0);color:white;border-radius:12px;padding:13px 22px;font-weight:900;font-size:13px;width:100%;margin-top:8px}
+#mrMessage{position:absolute;z-index:3;top:90px;left:50%;transform:translateX(-50%);padding:8px 13px;border-radius:12px;background:#06131ddd;border:1px solid #74dce077;color:#d9faff;font-size:11px;white-space:nowrap;pointer-events:none}
+#mrFinish{position:absolute;inset:0;z-index:5;display:none;place-items:center;background:#020710bb;backdrop-filter:blur(8px)}
+#mrFinish .mr-card{border-color:#e4c47d}
+@media(max-width:650px){.mr-top{top:7px;left:7px;right:7px}.mr-brand{padding:7px 9px}.mr-brand b{font-size:11px}.mr-hud{gap:8px;padding:7px 9px;font-size:9px}.mr-hud b{font-size:12px}.mr-bottom{bottom:7px;left:7px;right:7px;padding:8px}.mr-bottom small{font-size:9px;max-width:48%}.mr-controls button{padding:10px 12px;min-width:45px}.mr-back{padding:8px}.mr-card{padding:19px}.mr-card h2{font-size:22px}#mrMessage{top:72px;font-size:9px}}
+</style>
+<section id="marbleRush" aria-label="MARBLE RUSH 3D game">
+ <canvas id="marbleCanvas"></canvas>
+ <div class="mr-top">
+  <div class="mr-brand"><b>MARBLE RUSH</b><small>CINEMATIC 3D RACING</small></div>
+  <div class="mr-hud"><div>رتبه<b id="mrRank">—</b></div><div>سرعت<b id="mrSpeed">0</b></div><div>مسیر<b id="mrProgress">0%</b></div></div>
+  <button class="mr-back" id="mrBack">← بازگشت به RISK</button>
+ </div>
+ <div id="mrMessage">مسیر را طی کن؛ برای هدایت، صفحه را به چپ و راست لمس و حرکت بده.</div>
+ <div class="mr-bottom"><small>کنترل لمسی: کشیدن انگشت به چپ و راست<br>فیزیک واقعی · برخورد توپ‌ها · سقوط و شتاب</small><div class="mr-controls"><button id="mrLeft">◀</button><button id="mrRight">▶</button><button id="mrPause">Ⅱ</button></div></div>
+ <div id="mrStart"><div class="mr-card"><h2>MARBLE RUSH</h2><p>مسابقه توپ‌های شیشه‌ای در یک مسیر مرتفع و پرپیچ‌وخم. با رقیبان رقابت کن، از موانع عبور کن و به خط پایان برس.</p><p style="font-size:10px">نسخه آغازین · مسابقه سه‌بعدی فیزیکی · مناسب موبایل</p><button id="mrPlay">شروع مسابقه</button></div></div>
+ <div id="mrFinish"><div class="mr-card"><h2 id="mrFinishTitle">مسابقه تمام شد</h2><p id="mrFinishText"></p><button id="mrAgain">مسابقه دوباره</button><button id="mrReturn" style="background:linear-gradient(135deg,#34485c,#152334)">بازگشت به RISK</button></div></div>
+</section>
+<script type="module">
+(async()=>{
+ const $=id=>document.getElementById(id);
+ const entry=$('marbleRush'),canvas=$('marbleCanvas'),app=$('app'),modal=$('modal');
+ let priorModalDisplay='',active=false,paused=false,raf=0,renderer,scene,camera,world,balls=[],trackSegments=[],player,clock,steer=0,pointerDown=null,finished=false;
+ const open=()=>{priorModalDisplay=modal.style.display;app.style.display='none';modal.style.display='none';entry.style.display='block';$('mrStart').style.display='grid';$('mrFinish').style.display='none';};
+ const back=()=>{stop();entry.style.display='none';app.style.display='';modal.style.display=priorModalDisplay;};
+ $('openMarble').addEventListener('click',open);$('openMarbleFromSetup').addEventListener('click',open);$('mrBack').addEventListener('click',back);$('mrReturn').addEventListener('click',back);
+ try{
+  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  const CANNON=await import('https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js');
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  function setup(){
+   if(renderer){renderer.dispose();renderer=null}
+   scene=new THREE.Scene();scene.background=new THREE.Color(0x071321);scene.fog=new THREE.FogExp2(0x071321,.006);
+   camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,1800);
+   renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
+   scene.add(new THREE.HemisphereLight(0xb9e8ff,0x263244,2.1));
+   const sun=new THREE.DirectionalLight(0xffe4bd,3.2);sun.position.set(-80,140,100);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+   const rim=new THREE.PointLight(0x24bfff,260,260);rim.position.set(15,35,-90);scene.add(rim);
+   const fill=new THREE.PointLight(0xff8a43,170,220);fill.position.set(-70,12,-220);scene.add(fill);
+   const sky=new THREE.Mesh(new THREE.SphereGeometry(700,32,20),new THREE.MeshBasicMaterial({color:0x10283b,side:THREE.BackSide}));scene.add(sky);
+   // Procedural micro-detail PBR maps keep the scene crisp without oversized downloads.
+   const texCanvas=document.createElement('canvas');texCanvas.width=texCanvas.height=512;const cx=texCanvas.getContext('2d');cx.fillStyle='#283c49';cx.fillRect(0,0,512,512);
+   for(let i=0;i<11000;i++){const q=70+Math.random()*100;cx.fillStyle='rgba('+q+','+(q+10)+','+(q+18)+','+Math.random()*.17+')';cx.fillRect(Math.random()*512,Math.random()*512,1+Math.random()*3,1+Math.random()*3)}
+   for(let i=0;i<22;i++){cx.strokeStyle='rgba(120,210,225,.12)';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,i*24);cx.lineTo(512,i*24);cx.stroke()}
+   const deckTex=new THREE.CanvasTexture(texCanvas);deckTex.colorSpace=THREE.SRGBColorSpace;deckTex.wrapS=deckTex.wrapT=THREE.RepeatWrapping;
+   world=new CANNON.World({gravity:new CANNON.Vec3(0,-19.5,0)});world.broadphase=new CANNON.SAPBroadphase(world);world.allowSleep=true;
+   const matTrack=new CANNON.Material('track'),matBall=new CANNON.Material('marble');world.defaultContactMaterial.friction=.22;world.defaultContactMaterial.restitution=.22;
+   world.addContactMaterial(new CANNON.ContactMaterial(matTrack,matBall,{friction:.2,restitution:.28}));
+   const deckMat=new THREE.MeshStandardMaterial({map:deckTex,color:0x91a7b3,metalness:.72,roughness:.31});
+   const railMat=new THREE.MeshStandardMaterial({color:0x8db7c7,metalness:.88,roughness:.2});
+   const glowMat=new THREE.MeshStandardMaterial({color:0x23c9df,emissive:0x087d9a,emissiveIntensity:1.5,metalness:.5,roughness:.24});
+   const points=[V(0,22,0),V(0,19,-34),V(15,14,-67),V(37,8,-96),V(48,4,-128),V(35,0,-160),V(4,-5,-188),V(-28,-11,-218),V(-45,-15,-252),V(-28,-19,-285),V(8,-23,-316),V(42,-28,-348),V(55,-34,-382),V(34,-39,-414),V(0,-43,-446)];
+   const curve=new THREE.CatmullRomCurve3(points);const samples=curve.getPoints(260);const width=13,thick=1.25,railH=2.2;
+   const basisFor=(dir)=>{const tangent=dir.clone().normalize(),side=new THREE.Vector3().crossVectors(tangent,V(0,1,0)).normalize();if(side.length()<.1)side.set(1,0,0);const up=new THREE.Vector3().crossVectors(side,tangent).normalize();const m=new THREE.Matrix4().makeBasis(side,up,tangent);return {side,up,quat:new THREE.Quaternion().setFromRotationMatrix(m)}};
+   for(let i=0;i<samples.length-1;i++){
+    const a=samples[i],b=samples[i+1],d=b.clone().sub(a),len=d.length(),mid=a.clone().add(b).multiplyScalar(.5),basis=basisFor(d);
+    const geo=new THREE.BoxGeometry(width,thick,len+.7);const mesh=new THREE.Mesh(geo,deckMat);mesh.position.copy(mid);mesh.quaternion.copy(basis.quat);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);
+    const body=new CANNON.Body({mass:0,material:matTrack,shape:new CANNON.Box(new CANNON.Vec3(width/2,thick/2,(len+.7)/2))});body.position.set(mid.x,mid.y,mid.z);body.quaternion.set(basis.quat.x,basis.quat.y,basis.quat.z,basis.quat.w);world.addBody(body);
+    for(const sign of [-1,1]){
+     const rp=mid.clone().addScaledVector(basis.side,sign*(width/2+.18)).addScaledVector(basis.up,railH/2);
+     const rg=new THREE.BoxGeometry(.48,railH,len+.8),rm=new THREE.Mesh(rg,railMat);rm.position.copy(rp);rm.quaternion.copy(basis.quat);rm.castShadow=true;scene.add(rm);
+     const rb=new CANNON.Body({mass:0,material:matTrack,shape:new CANNON.Box(new CANNON.Vec3(.24,railH/2,(len+.8)/2))});rb.position.set(rp.x,rp.y,rp.z);rb.quaternion.set(basis.quat.x,basis.quat.y,basis.quat.z,basis.quat.w);world.addBody(rb);
+    }
+    if(i%13===0){const seam=new THREE.Mesh(new THREE.BoxGeometry(width+.3,.1,.18),glowMat);seam.position.copy(mid).addScaledVector(basis.up,thick/2+.08);seam.quaternion.copy(basis.quat);scene.add(seam)}
+    trackSegments.push(mesh);
+   }
+   // Large industrial supports and distant scenery.
+   const supportMat=new THREE.MeshStandardMaterial({color:0x253b4c,metalness:.8,roughness:.3});
+   for(let i=0;i<points.length;i+=2){const p=points[i],h=p.y+27;if(h>0){const col=new THREE.Mesh(new THREE.CylinderGeometry(.65,.9,h,10),supportMat);col.position.set(p.x,-2-h/2,p.z);col.castShadow=true;scene.add(col);const foot=new THREE.Mesh(new THREE.CylinderGeometry(3,3,.8,12),railMat);foot.position.set(p.x,-2.4,p.z);scene.add(foot)}}
+   const finish=new THREE.Mesh(new THREE.TorusGeometry(7.4,.28,12,48),new THREE.MeshStandardMaterial({color:0xffd47c,emissive:0x9b5b13,emissiveIntensity:1.5,metalness:.7,roughness:.2}));finish.position.copy(points[points.length-1]);finish.rotation.x=Math.PI/2;scene.add(finish);
+   // Start gate
+   const gate=new THREE.Mesh(new THREE.TorusGeometry(7.5,.35,12,48),glowMat);gate.position.copy(points[0]);gate.rotation.x=Math.PI/2;scene.add(gate);
+   const colors=[0x25d9ff,0xff557e,0xffd45e,0x8cff82,0xb28bff,0xff9a47];
+   balls=[];
+   const sphereGeo=new THREE.SphereGeometry(1.65,40,32);
+   for(let i=0;i<6;i++){
+    const material=new THREE.MeshPhysicalMaterial({color:colors[i],metalness:.12,roughness:.09,transmission:.68,thickness:1.8,ior:1.48,clearcoat:1,clearcoatRoughness:.05,emissive:colors[i],emissiveIntensity:.07});
+    const mesh=new THREE.Mesh(sphereGeo,material);mesh.castShadow=true;scene.add(mesh);
+    const body=new CANNON.Body({mass:1.7,material:matBall,shape:new CANNON.Sphere(1.65),linearDamping:.025,angularDamping:.035,allowSleep:false});
+    const sideOffset=(i-2.5)*1.45;body.position.set(sideOffset,25+i*.12,5+(i%2)*2);body.velocity.set((i-2.5)*.05,0,-.8);world.addBody(body);
+    const core=new THREE.Mesh(new THREE.SphereGeometry(.55,20,16),new THREE.MeshBasicMaterial({color:colors[i]}));mesh.add(core);
+    balls.push({body,mesh,color:colors[i],progress:0,done:false,place:i});
+   }
+   player=balls[0];clock=new THREE.Clock();steer=0;finished=false;paused=false;
+  }
+  function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;if(renderer){renderer.dispose();renderer=null}}
+  function start(){setup();$('mrStart').style.display='none';$('mrFinish').style.display='none';active=true;clock.start();if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+  function finish(win){if(finished)return;finished=true;active=false;$('mrFinishTitle').textContent=win?'پیروزی!':'مسابقه تمام شد';$('mrFinishText').textContent=win?'تو از خط پایان عبور کردی. رتبه نهایی: '+$('mrRank').textContent:'توپ تو از مسیر خارج شد. دوباره تلاش کن!';$('mrFinish').style.display='grid'}
+  function loop(){
+   if(!active)return;raf=requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.032);
+   if(!paused){
+    // Assist each marble toward the local track tangent while preserving collision physics.
+    for(let i=0;i<balls.length;i++){
+     const b=balls[i],p=new THREE.Vector3(b.body.position.x,b.body.position.y,b.body.position.z);
+     let best=0,bestD=Infinity;for(let j=0;j<samples.length;j+=3){const d=p.distanceToSquared(samples[j]);if(d<bestD){bestD=d;best=j}}
+     const tangent=samples[Math.min(samples.length-1,best+4)].clone().sub(samples[Math.max(0,best-4)]).normalize();
+     const side=new THREE.Vector3().crossVectors(tangent,V(0,1,0)).normalize();if(side.length()<.1)side.set(1,0,0);
+     if(i===0)b.body.applyForce(new CANNON.Vec3(side.x*steer*95,0,side.z*steer*95),b.body.position);
+     else b.body.applyForce(new CANNON.Vec3(side.x*Math.sin(performance.now()*.0007+i)*8,0,side.z*Math.sin(performance.now()*.0007+i)*8),b.body.position);
+     b.progress=Math.max(b.progress,best/(samples.length-1));b.mesh.position.copy(p);b.mesh.quaternion.set(b.body.quaternion.x,b.body.quaternion.y,b.body.quaternion.z,b.body.quaternion.w);
+     if(b.body.position.y < -75 || b.body.position.z < -510){if(i===0)finish(false);else b.done=true}
+     if(best>samples.length-12&&!b.done){b.done=true;if(i===0)finish(true)}
+    }
+    world.step(1/60,dt,3);
+   }
+   const p=player.body.position;const desired=V(p.x+2,p.y+13,p.z+25);camera.position.lerp(desired,.09);camera.lookAt(p.x,p.y,p.z-12);
+   const sorted=[...balls].sort((a,b)=>b.progress-a.progress);$('mrRank').textContent=(sorted.indexOf(player)+1)+' / 6';$('mrSpeed').textContent=Math.round(player.body.velocity.length()*3.6)+' km/h';$('mrProgress').textContent=Math.round(player.progress*100)+'%';
+   renderer.render(scene,camera);
+  }
+  $('mrPlay').addEventListener('click',start);$('mrAgain').addEventListener('click',start);$('mrPause').addEventListener('click',()=>{paused=!paused;$('mrPause').textContent=paused?'▶':'Ⅱ'});
+  $('mrLeft').addEventListener('pointerdown',()=>steer=-1);$('mrRight').addEventListener('pointerdown',()=>steer=1);
+  ['mrLeft','mrRight'].forEach(id=>$(id).addEventListener('pointerup',()=>steer=0));
+  canvas.addEventListener('pointerdown',e=>{pointerDown=e.clientX});canvas.addEventListener('pointermove',e=>{if(pointerDown!==null){steer=Math.max(-1,Math.min(1,(e.clientX-pointerDown)/90))}});canvas.addEventListener('pointerup',()=>{pointerDown=null;steer=0});canvas.addEventListener('pointercancel',()=>{pointerDown=null;steer=0});
+  addEventListener('resize',()=>{if(camera&&renderer){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}});
+  // Start button is the only point that allocates the WebGL scene.
+ }catch(e){console.error('MARBLE RUSH init:',e);$('mrMessage').textContent='خطا در بارگذاری موتور سه‌بعدی: '+e.message}
+})();
+</script>
+
+</body></html>
