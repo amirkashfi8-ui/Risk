@@ -4,19 +4,19 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#11131b"><title>شطرنج | نبرد امپراتوری‌ها</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10131a;color:#f5e8c8;font-family:Tahoma,Arial,sans-serif;touch-action: manipulation}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#11151d;color:#e7e1d3;font-family:Tahoma,Arial,sans-serif;touch-action: manipulation}
 #game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
 #hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:12px;gap:8px}
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.panel{pointer-events:auto;background:rgba(13,17,25,.88);border:1px solid #806c42;border-radius:13px;padding:9px 12px;box-shadow:0 5px 22px #0008;backdrop-filter:blur(8px)}
-.brand{font-weight:bold;font-size:15px;color:#f5d58a}.sub{font-size:10px;color:#c2b79e;margin-top:4px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.panel{pointer-events:auto;background:rgba(17,21,29,.94);border:1px solid #6d6250;border-radius:13px;padding:9px 12px;box-shadow:0 5px 22px #0008;backdrop-filter:blur(8px)}
+.brand{font-weight:bold;font-size:15px;color:#d8c49a}.sub{font-size:10px;color:#aaa69c;margin-top:4px}
 #status{font-size:12px;max-width:52vw;text-align:center;line-height:1.7}
 .controls{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;pointer-events:auto}
-button,select{background:linear-gradient(180deg,#b78c46,#76552a);color:#fff7e6;border:1px solid #e1bd75;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:bold}
-button:active{transform:scale(.97)}button.secondary{background:#242b36;border-color:#596272}
-#start{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#39404a 0,#11131a 72%);padding:20px}
-.startbox{width:min(440px,100%);background:#171c25;border:1px solid #9a7941;border-radius:20px;padding:24px;text-align:center;box-shadow:0 18px 70px #000b}
-.startbox h1{font-size:25px;margin:0;color:#f4d18a}.startbox p{font-size:13px;line-height:2;color:#c9c0ad}.startbox button{width:100%;margin-top:10px;padding:14px;font-size:15px}
-#hint{font-size:10px;color:#c7b995;text-align:center;text-shadow:0 2px 4px #000}
+button,select{background:linear-gradient(180deg,#555e70,#303846);color:#f0eadc;border:1px solid #9b8765;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:bold}
+button:active{transform:scale(.97)}button.secondary{background:#252b35;border-color:#59616e}
+#start{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#303846 0,#10141b 76%);padding:20px}
+.startbox{width:min(440px,100%);background:#1b2029;border:1px solid #76694f;border-radius:20px;padding:24px;text-align:center;box-shadow:0 18px 70px #000b}
+.startbox h1{font-size:25px;margin:0;color:#d9c9a7}.startbox p{font-size:13px;line-height:2;color:#b5b0a7}.startbox button{width:100%;margin-top:10px;padding:14px;font-size:15px}
+#hint{font-size:10px;color:#aaa394;text-align:center;text-shadow:0 2px 4px #000}
 #promotion{display:none;position:fixed;z-index:4;inset:0;background:#0009;align-items:center;justify-content:center}
 #promotion .panel{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 @media(min-width:700px){.brand{font-size:18px}#status{font-size:14px}}
@@ -42,28 +42,28 @@ button:active{transform:scale(.97)}button.secondary{background:#242b36;border-co
 import * as THREE from 'three';
 import {Chess} from 'chess.js';
 const host=document.getElementById('game'), statusEl=document.getElementById('status');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x11151c);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x171b23);
 const camera=new THREE.OrthographicCamera(-6.3,6.3,6.3,-6.3,.1,100);camera.position.set(0,15.5,10.5);camera.lookAt(0,0,0);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffe7c2,0x293345,2.1));
-const sun=new THREE.DirectionalLight(0xffe2b2,2.7);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-11;sun.shadow.camera.right=11;sun.shadow.camera.top=11;sun.shadow.camera.bottom=-11;sun.shadow.bias=-0.00025;scene.add(sun);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x202832,roughness:.92}));floor.rotation.x=-Math.PI/2;floor.position.y=-.18;floor.receiveShadow=true;scene.add(floor);
+scene.add(new THREE.HemisphereLight(0xd9d4c8,0x343b47,2.1));
+const sun=new THREE.DirectionalLight(0xe4ded0,2.7);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-11;sun.shadow.camera.right=11;sun.shadow.camera.top=11;sun.shadow.camera.bottom=-11;sun.shadow.bias=-0.00025;scene.add(sun);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x252a32,roughness:.92}));floor.rotation.x=-Math.PI/2;floor.position.y=-.18;floor.receiveShadow=true;scene.add(floor);
 const board=new THREE.Group();scene.add(board);
 const mat=(c,metal=0,rough=.55)=>new THREE.MeshStandardMaterial({color:c,metalness:metal,roughness:rough});
-const dark=mat(0x302a2a,.42,.48), light=mat(0xd8c49c,.24,.55), gold=mat(0xd5a64e,.72,.28), blue=mat(0x185c70,.45), red=mat(0x8d2924,.3), bronze=mat(0x9b7040,.7,.3), skin=mat(0xd5a078), greekSkin=mat(0xd8ad88), black=mat(0x22252c,.4), white=mat(0xe4d8bd,.2);
+const dark=mat(0x343943,.42,.48), light=mat(0xd5d0c3,.24,.55), gold=mat(0x9c8359,.72,.28), blue=mat(0x263f70,.45), red=mat(0x632f36,.3), bronze=mat(0x85817a,.7,.3), skin=mat(0xc49b7b), greekSkin=mat(0xb99c82), black=mat(0x252a33,.4), white=mat(0xd8d2c5,.2);
 const squareGeo=new THREE.BoxGeometry(1.16,.16,1.16);
 for(let r=0;r<8;r++)for(let c=0;c<8;c++){let m=new THREE.Mesh(squareGeo,(r+c)%2?dark:light);m.position.set((c-3.5)*1.2,0,(r-3.5)*1.2);m.receiveShadow=true;m.userData={square:String.fromCharCode(97+c)+(8-r)};board.add(m);
- const inset=new THREE.Mesh(new THREE.BoxGeometry(1.08,.025,1.08),mat((r+c)%2?0x51402f:0xe4cf9f,.15));inset.position.set((c-3.5)*1.2,.09,(r-3.5)*1.2);board.add(inset);
+ const inset=new THREE.Mesh(new THREE.BoxGeometry(1.08,.025,1.08),mat((r+c)%2?0x555963:0xc8c1b2,.15));inset.position.set((c-3.5)*1.2,.09,(r-3.5)*1.2);board.add(inset);
 }
-const border=new THREE.Mesh(new THREE.BoxGeometry(10.15,.42,10.15),mat(0x9b7138,.78,.24));border.position.y=-.13;board.add(border);
-const inner=new THREE.Mesh(new THREE.BoxGeometry(9.88,.14,9.88),mat(0x292a30,.55,.3));inner.position.y=.02;board.add(inner);
+const border=new THREE.Mesh(new THREE.BoxGeometry(10.15,.42,10.15),mat(0x716b60,.78,.24));border.position.y=-.13;board.add(border);
+const inner=new THREE.Mesh(new THREE.BoxGeometry(9.88,.14,9.88),mat(0x343943,.55,.3));inner.position.y=.02;board.add(inner);
 const files='abcdefgh';let chess=new Chess(), pieces=new Map(), selected=null, legal=[], flipped=false, waitingPromotion=null, busy=false;
 function pieceGroup(type,color){
  const g=new THREE.Group(), pers=color==='w';
  const armor=pers?gold:bronze, cloth=pers?blue:red, face=pers?skin:greekSkin;
- const trim=pers?mat(0xf1d17a,.78,.22):mat(0xd7c4a0,.72,.25);
- const darkCloth=pers?mat(0x103b4c,.35):mat(0x4d1c20,.3);
- const metal=pers?mat(0xc69a43,.8,.24):mat(0xb9bfc4,.8,.25);
+ const trim=pers?mat(0xc7b58b,.78,.22):mat(0xd7c4a0,.72,.25);
+ const darkCloth=pers?mat(0x192b46,.35):mat(0x3d252b,.3);
+ const metal=pers?mat(0x9e927d,.8,.24):mat(0xb7bdc7,.8,.25);
  const add=(geo,material,x,y,z,sx=1,sy=1,sz=1,rz=0)=>{
   const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.rotation.z=rz;o.castShadow=true;o.receiveShadow=true;g.add(o);return o;
  };
