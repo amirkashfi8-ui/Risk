@@ -43,41 +43,105 @@ import * as THREE from 'three';
 import {Chess} from 'chess.js';
 const host=document.getElementById('game'), statusEl=document.getElementById('status');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x11151c);
-const camera=new THREE.OrthographicCamera(-6.3,6.3,6.3,-6.3,.1,100);camera.position.set(0,18,0.01);camera.lookAt(0,0,0);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+const camera=new THREE.OrthographicCamera(-6.3,6.3,6.3,-6.3,.1,100);camera.position.set(0,15.5,10.5);camera.lookAt(0,0,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xffe7c2,0x293345,2.1));
-const sun=new THREE.DirectionalLight(0xffe2b2,2.7);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x171b22,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.18;floor.receiveShadow=true;scene.add(floor);
+const sun=new THREE.DirectionalLight(0xffe2b2,2.7);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-11;sun.shadow.camera.right=11;sun.shadow.camera.top=11;sun.shadow.camera.bottom=-11;sun.shadow.bias=-0.00025;scene.add(sun);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x202832,roughness:.92}));floor.rotation.x=-Math.PI/2;floor.position.y=-.18;floor.receiveShadow=true;scene.add(floor);
 const board=new THREE.Group();scene.add(board);
 const mat=(c,metal=0,rough=.55)=>new THREE.MeshStandardMaterial({color:c,metalness:metal,roughness:rough});
-const dark=mat(0x3b3027,.35), light=mat(0xcbb58a,.2), gold=mat(0xd5a64e,.72,.28), blue=mat(0x185c70,.45), red=mat(0x8d2924,.3), bronze=mat(0x9b7040,.7,.3), skin=mat(0xd5a078), greekSkin=mat(0xd8ad88), black=mat(0x22252c,.4), white=mat(0xe4d8bd,.2);
+const dark=mat(0x302a2a,.42,.48), light=mat(0xd8c49c,.24,.55), gold=mat(0xd5a64e,.72,.28), blue=mat(0x185c70,.45), red=mat(0x8d2924,.3), bronze=mat(0x9b7040,.7,.3), skin=mat(0xd5a078), greekSkin=mat(0xd8ad88), black=mat(0x22252c,.4), white=mat(0xe4d8bd,.2);
 const squareGeo=new THREE.BoxGeometry(1.16,.16,1.16);
 for(let r=0;r<8;r++)for(let c=0;c<8;c++){let m=new THREE.Mesh(squareGeo,(r+c)%2?dark:light);m.position.set((c-3.5)*1.2,0,(r-3.5)*1.2);m.receiveShadow=true;m.userData={square:String.fromCharCode(97+c)+(8-r)};board.add(m);
  const inset=new THREE.Mesh(new THREE.BoxGeometry(1.08,.025,1.08),mat((r+c)%2?0x51402f:0xe4cf9f,.15));inset.position.set((c-3.5)*1.2,.09,(r-3.5)*1.2);board.add(inset);
 }
-const border=new THREE.Mesh(new THREE.BoxGeometry(9.95,.38,9.95),mat(0x76532d,.65,.3));border.position.y=-.13;board.add(border);
-const inner=new THREE.Mesh(new THREE.BoxGeometry(9.65,.12,9.65),mat(0x32271f,.4));inner.position.y=.02;board.add(inner);
+const border=new THREE.Mesh(new THREE.BoxGeometry(10.15,.42,10.15),mat(0x9b7138,.78,.24));border.position.y=-.13;board.add(border);
+const inner=new THREE.Mesh(new THREE.BoxGeometry(9.88,.14,9.88),mat(0x292a30,.55,.3));inner.position.y=.02;board.add(inner);
 const files='abcdefgh';let chess=new Chess(), pieces=new Map(), selected=null, legal=[], flipped=false, waitingPromotion=null, busy=false;
 function pieceGroup(type,color){
- const g=new THREE.Group(), pers=color==='w', armor=pers?gold:bronze, cloth=pers?blue:red, face=pers?skin:greekSkin;
- const cyl=(rad1,rad2,h,material,x,y,z)=>{let o=new THREE.Mesh(new THREE.CylinderGeometry(rad1,rad2,h,12),material);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o};
- const sph=(x,y,z,sx,sy,sz,material)=>{let o=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),material);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;g.add(o);return o};
- // round pedestal and upright miniature warrior silhouette
- cyl(.37,.4,.13,pers?gold:mat(0x8a8d91,.65),0,.15,0);
- cyl(.22,.27,.25,cloth,0,.32,0);
- cyl(.17,.22,.38,armor,0,.61,0);
- sph(0,.92,0,.17,.19,.16,face);
- // helmet/crown
- if(type==='k'){cyl(.19,.2,.13,armor,0,1.08,0);sph(0,1.22,0,.09,.18,.09,gold);cyl(.05,.05,.22,gold,0,1.36,0)}
- else if(type==='q'){cyl(.18,.19,.1,gold,0,1.08,0);for(let i=0;i<3;i++)sph((i-1)*.1,1.2,0,.045,.12,.045,gold)}
- else {sph(0,1.08,0,.19,.12,.19,armor);if(type==='n'){let crest=sph(0,1.23,-.02,.06,.2,.05,cloth);crest.rotation.z=-.3}}
- // arms and weapons / shield visible from overhead
- const arm1=cyl(.065,.07,.37,armor,-.23,.68,0),arm2=cyl(.065,.07,.37,armor,.23,.68,0);arm1.rotation.z=-.35;arm2.rotation.z=.35;
- if(type==='r'){cyl(.12,.12,.22,gold,0,1.22,0);for(let i=0;i<4;i++){let b=cyl(.045,.045,.13,gold,Math.cos(i*Math.PI/2)*.1,1.37,Math.sin(i*Math.PI/2)*.1)}}
- if(type==='b'){cyl(.035,.035,.68,white,.32,.85,0).rotation.z=-.22}
- if(type==='n'){let sh=sph(-.29,.55,.13,.13,.2,.07,blue);sh.rotation.z=.3}
- if(type==='p'){sph(0,1.08,0,.14,.12,.14,armor)}
- g.userData.baseY=.2;return g;
+ const g=new THREE.Group(), pers=color==='w';
+ const armor=pers?gold:bronze, cloth=pers?blue:red, face=pers?skin:greekSkin;
+ const trim=pers?mat(0xf1d17a,.78,.22):mat(0xd7c4a0,.72,.25);
+ const darkCloth=pers?mat(0x103b4c,.35):mat(0x4d1c20,.3);
+ const metal=pers?mat(0xc69a43,.8,.24):mat(0xb9bfc4,.8,.25);
+ const add=(geo,material,x,y,z,sx=1,sy=1,sz=1,rz=0)=>{
+  const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.rotation.z=rz;o.castShadow=true;o.receiveShadow=true;g.add(o);return o;
+ };
+ const cyl=(rt,rb,h,m,x,y,z,n=24)=>add(new THREE.CylinderGeometry(rt,rb,h,n),m,x,y,z);
+ const sphere=(m,x,y,z,sx,sy,sz)=>add(new THREE.SphereGeometry(1,20,16),m,x,y,z,sx,sy,sz);
+ const box=(m,x,y,z,sx,sy,sz,rz=0)=>add(new THREE.BoxGeometry(sx,sy,sz),m,x,y,z,1,1,1,rz);
+ const cone=(r,h,m,x,y,z,n=20)=>add(new THREE.ConeGeometry(r,h,n),m,x,y,z);
+ const torus=(r,t,m,x,y,z)=>{let o=add(new THREE.TorusGeometry(r,t,10,32),m,x,y,z);o.rotation.x=Math.PI/2;return o};
+ // layered, engraved imperial plinth
+ cyl(.39,.43,.12,metal,0,.12,0,32);cyl(.35,.38,.07,trim,0,.205,0,32);
+ torus(.31,.025,armor,0,.25,0);
+ cyl(.27,.30,.13,darkCloth,0,.29,0,24);
+ // robe, armored torso and shoulder plates
+ add(new THREE.CylinderGeometry(.13,.23,.47,12),cloth,0,.59,0);
+ add(new THREE.CylinderGeometry(.12,.19,.30,12),armor,0,.68,0);
+ sphere(armor,-.17,.76,0,.12,.10,.13);sphere(armor,.17,.76,0,.12,.10,.13);
+ // flowing cloak gives each miniature a readable silhouette
+ let cape=box(darkCloth,0,.48,.19,.30,.40,.10,-.08);
+ sphere(face,0,.99,-.015,.13,.15,.13);
+ // arms, gauntlets and boots
+ let a1=box(armor,-.22,.62,0,.085,.34,.09,-.30),a2=box(armor,.22,.62,0,.085,.34,.09,.30);
+ sphere(metal,-.27,.45,.02,.07,.07,.07);sphere(metal,.27,.45,.02,.07,.07,.07);
+ box(darkCloth,-.09,.31,.015,.10,.17,.13);box(darkCloth,.09,.31,.015,.10,.17,.13);
+ // distinct regalia and silhouettes for all six chess roles
+ if(type==='p'){
+   // Persian infantry / Greek hoplite: helmet, tall spear and round shield
+   cyl(.145,.16,.09,metal,0,1.10,0);cone(.13,.25,trim,0,1.25,0);
+   box(trim,.015,1.04,-.14,.20,.045,.045);
+   let shield=sphere(cloth,-.31,.57,.10,.15,.22,.075);shield.rotation.z=-.16;
+   torus(.13,.018,trim,-.31,.57,.17);
+   let spear=cyl(.022,.028,.78,metal,.34,.88,-.03,12);spear.rotation.z=-.10;
+   cone(.055,.16,trim,.34,1.35,-.03,12);
+ }else if(type==='r'){
+   // fortress captain: crenellated tower crown and square shield
+   box(metal,0,1.13,0,.31,.20,.29);
+   for(let i=0;i<4;i++)box(trim,-.12+i*.08,1.29,0,.055,.12,.30);
+   box(cloth,-.34,.58,.08,.19,.23,.08);
+   for(let i=0;i<3;i++)box(trim,-.34,.52+i*.06,.13,.15,.018,.025);
+ }else if(type==='n'){
+   // cavalry: horse head, neck, mane and mounted warrior helmet
+   let neck=sphere(armor,0,.99,-.13,.14,.29,.16);neck.rotation.x=-.30;
+   sphere(armor,0,1.20,-.23,.14,.15,.13);
+   sphere(armor,0,1.29,-.34,.12,.09,.12);
+   cone(.055,.19,metal,-.09,1.35,-.23,12).rotation.z=-.25;
+   cone(.055,.19,metal,.09,1.35,-.23,12).rotation.z=.25;
+   for(let i=0;i<4;i++)sphere(darkCloth,-.11+i*.07,1.12,-.06,.045,.15,.045);
+   cyl(.13,.15,.08,trim,0,1.12,.02);
+   let shield=sphere(cloth,-.30,.56,.08,.13,.18,.07);shield.rotation.z=-.2;
+ }else if(type==='b'){
+   // royal priest / archer: pointed mitre and ceremonial staff
+   cyl(.15,.17,.10,trim,0,1.10,0);cone(.16,.34,cloth,0,1.31,0);
+   torus(.15,.018,trim,0,1.13,0);
+   let staff=cyl(.025,.035,.94,metal,.33,.86,-.02,12);staff.rotation.z=-.08;
+   sphere(trim,.33,1.36,-.02,.08,.08,.08);
+   box(trim,0,.78,.13,.22,.08,.05);
+ }else if(type==='q'){
+   // queen: long royal mantle, high crown and sceptre
+   cyl(.16,.19,.10,trim,0,1.10,0);cyl(.12,.14,.13,cloth,0,1.20,0);
+   for(let i=0;i<7;i++){let a=i*Math.PI*2/7;cone(.045,.22,trim,Math.cos(a)*.12,1.36,Math.sin(a)*.12,10)}
+   sphere(trim,0,1.48,0,.07,.07,.07);
+   let s=cyl(.022,.03,.78,metal,.32,.94,0,12);s.rotation.z=-.08;sphere(trim,.32,1.36,0,.075,.075,.075);
+   box(darkCloth,0,.46,.20,.34,.32,.10);
+ }else if(type==='k'){
+   // king: monumental crown, shoulder mantle and raised sword
+   cyl(.18,.21,.13,trim,0,1.10,0);cyl(.13,.16,.16,cloth,0,1.23,0);
+   cone(.16,.27,trim,0,1.43,0);
+   sphere(trim,0,1.59,0,.07,.07,.07);
+   torus(.18,.025,metal,0,1.17,0);
+   box(darkCloth,0,.47,.20,.38,.34,.12);
+   let blade=box(metal,.34,.96,-.01,.045,.62,.045,-.12);
+   cone(.06,.18,trim,.34,1.35,-.01,12);
+   box(trim,.34,.69,-.01,.24,.055,.07);
+ }
+ // decorative chest emblem and colored faction sash
+ sphere(trim,0,.72,.145,.055,.075,.025);
+ let sash=box(trim,.015,.58,.15,.055,.34,.025,.22);
+ g.userData.baseY=.2;
+ return g;
 }
 function sqPos(s){let c=files.indexOf(s[0]),r=8-Number(s[1]);return new THREE.Vector3((c-3.5)*1.2,.16,(r-3.5)*1.2)}
 function renderPieces(){
@@ -111,7 +175,7 @@ document.getElementById('begin').onclick=()=>{document.getElementById('start').s
 document.getElementById('new').onclick=()=>{newGame()};
 document.getElementById('undo').onclick=()=>{if(busy)return;chess.undo();if(chess.turn()==='b')chess.undo();selected=null;legal=[];redraw()};
 document.getElementById('flip').onclick=()=>{flipped=!flipped;board.rotation.y=flipped?Math.PI:0};
-function resize(){let w=host.clientWidth,h=host.clientHeight,aspect=w/h;if(aspect>1){camera.left=-6.3*aspect/1.0;camera.right=6.3*aspect;camera.top=6.3;camera.bottom=-6.3}else{camera.left=-6.3;camera.right=6.3;camera.top=6.3/aspect;camera.bottom=-6.3/aspect}camera.updateProjectionMatrix();renderer.setSize(w,h)}
+function resize(){let w=host.clientWidth,h=host.clientHeight,aspect=w/h;if(aspect>1){camera.left=-6.3*aspect;camera.right=6.3*aspect;camera.top=6.3;camera.bottom=-6.3}else{camera.left=-6.3;camera.right=6.3;camera.top=6.3/aspect;camera.bottom=-6.3/aspect}camera.updateProjectionMatrix();renderer.setSize(w,h)}
 window.addEventListener('resize',resize);resize();renderPieces();updateStatus();
 function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}animate();
 </script>
