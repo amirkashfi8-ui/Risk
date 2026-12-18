@@ -79,9 +79,51 @@ footer{opacity:.9}
 .territory-shape{stroke:#e5e9d8;stroke-width:1.9;filter:drop-shadow(0 2px 2px #06121a)}
 .sea-route{stroke:#ffe3a2;stroke-width:2.8;filter:drop-shadow(0 1px 3px #06121a)}
 @media(max-width:850px){.territory .num{font-size:14px}.territory .token{stroke-width:2.5}.territory .inner{opacity:.22}}
+
+/* VISUAL FX PASS · animated tactical interface */
+:root{--pulse-cyan:#46f4ed;--pulse-gold:#ffd889;--glass:rgba(7,19,29,.82)}
+button{position:relative;overflow:hidden;isolation:isolate;transition:transform .18s ease,filter .2s ease,box-shadow .2s ease}
+button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 15%,#ffffff24 48%,transparent 78%);transform:translateX(-130%);transition:transform .55s ease}
+button:hover:before{transform:translateX(130%)}
+button:hover:not(:disabled){filter:brightness(1.2) saturate(1.16);transform:translateY(-2px);box-shadow:0 6px 0 #07131d,0 10px 20px #0008,0 0 15px #3de5df35}
+button:active:not(:disabled){transform:translateY(1px) scale(.98)}
+button:disabled{filter:saturate(.35);opacity:.42}
+.actions button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-weight:900;letter-spacing:-.2px}
+.btnGlyph{display:inline-grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:8px;background:#06131d66;border:1px solid #ffffff25;color:#ffe4a3;font-size:16px;line-height:1;text-shadow:0 0 9px currentColor;box-shadow:inset 0 1px #ffffff20}
+#attack .btnGlyph{color:#ffaaa3}#end .btnGlyph{color:#9efff5}#deploy .btnGlyph{color:#ffe2a0}
+.crest{animation:crestGlow 3.4s ease-in-out infinite}
+@keyframes crestGlow{0%,100%{box-shadow:0 5px 0 #583b1b,0 8px 18px #0008,0 0 0 #ffce75}50%{box-shadow:0 5px 0 #583b1b,0 8px 22px #0009,0 0 18px #ffc96a66}}
+#board{isolation:isolate}
+#board:after{content:"";position:absolute;inset:-40% -70%;z-index:2;pointer-events:none;background:linear-gradient(110deg,transparent 42%,#b5faff0b 49%,#ffffff12 50%,transparent 57%);transform:translateX(-55%) rotate(8deg);animation:boardSweep 12s ease-in-out infinite}
+@keyframes boardSweep{0%,35%{transform:translateX(-55%) rotate(8deg)}75%,100%{transform:translateX(55%) rotate(8deg)}}
+.boardTop{animation:tableFloat 7s ease-in-out infinite}
+@keyframes tableFloat{0%,100%{filter:drop-shadow(0 0 0 #36e4df00)}50%{filter:drop-shadow(0 0 12px #36e4df18)}}
+.territory-shape{transition:filter .22s ease,stroke .22s ease,opacity .22s ease}
+.territory-shape.selected{animation:territoryPulse 1.65s ease-in-out infinite}
+@keyframes territoryPulse{0%,100%{filter:brightness(1.14) drop-shadow(0 0 3px #ffe08a66)}50%{filter:brightness(1.32) drop-shadow(0 0 10px #ffe08acc)}}
+.territory .token{transition:r .18s ease,filter .18s ease}
+.territory:hover .token{filter:url(#shadow) drop-shadow(0 0 7px #ffffff99)}
+.territory.selected .halo{animation:haloPing 1.6s ease-out infinite}
+@keyframes haloPing{0%{r:14;opacity:.5}100%{r:24;opacity:0}}
+.sea-route{animation:routeFlow 8s linear infinite}
+@keyframes routeFlow{to{stroke-dashoffset:-80}}
+.tag{box-shadow:0 0 0 1px #ffffff08 inset,0 4px 14px #0008}
+.phase{animation:phaseBlink 2.8s ease-in-out infinite}
+@keyframes phaseBlink{50%{box-shadow:0 0 12px #39e4e044;color:#a6fff7}}
+.player.active{animation:activePlayer 2.4s ease-in-out infinite}
+@keyframes activePlayer{50%{box-shadow:inset 0 0 20px #e5b64a20,0 0 12px #e5b64a22}}
+.die{animation:diceDrop .42s cubic-bezier(.2,.8,.2,1) both}
+.die:nth-child(2){animation-delay:.08s}.die:nth-child(3){animation-delay:.16s}
+@keyframes diceDrop{0%{opacity:0;transform:translateY(-22px) rotate(-18deg) scale(.7)}75%{transform:translateY(3px) rotate(5deg) scale(1.06)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+.toast{box-shadow:0 8px 25px #0009,0 0 18px #e6c47b22;backdrop-filter:blur(8px)}
+#commandDock{border-color:#5b8b98;box-shadow:0 8px 24px #000c,inset 0 1px #ffffff24,0 0 18px #2dd8d022}
+.dockLabel small{animation:labelGlow 3s ease-in-out infinite}
+@keyframes labelGlow{50%{text-shadow:0 0 9px #39e4e0;color:#b5ffff}}
+@media(max-width:850px){.actions button{min-height:40px;gap:4px}.btnGlyph{width:22px;height:22px;flex-basis:22px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style></head><body><div id="app">
 <header><div class="brand"><div class="crest">♜</div><div><h1>RISK · WORLD DOMINATION</h1><div class="sub">GLOBAL STRATEGY COMMAND · CLASSIC RULESET</div></div></div><div class="stats"><div class="stat">دور <b id="round">۱</b></div><div class="stat">قلمرو <b id="owned">۰</b></div><div class="stat">نیرو <b id="reserve">۰</b></div></div></header>
-<main><section id="board"><div id="boardTopbar"><span class="tag">WORLD MAP · 42 TERRITORIES</span><span class="tag" id="turnTag">آماده‌سازی</span></div><div class="boardTop"><svg id="map" class="map" viewBox="0 0 749.81909 519.06781" preserveAspectRatio="xMidYMid meet"><defs><filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="landmasses"></g><g id="connections"></g><g id="nodes"></g></svg></div><div id="boardHint">قلمرو را انتخاب کن · در حمله ابتدا مبدأ و سپس مقصد را لمس کن</div><div id="commandDock"><div class="dockLabel"><span>فرماندهی میدان نبرد</span><small>TACTICAL CONTROLS</small></div><div class="actions"><button id="deploy">＋ استقرار نیرو</button><button id="attack">⚔ حمله</button><button id="fortify">⇄ جابه‌جایی</button><button id="end">پایان نوبت ←</button><button id="trade">کارت‌ها</button><button id="save">ذخیره</button></div></div><div id="toast" class="toast"></div></section>
+<main><section id="board"><div id="boardTopbar"><span class="tag">WORLD MAP · 42 TERRITORIES</span><span class="tag" id="turnTag">آماده‌سازی</span></div><div class="boardTop"><svg id="map" class="map" viewBox="0 0 749.81909 519.06781" preserveAspectRatio="xMidYMid meet"><defs><filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="landmasses"></g><g id="connections"></g><g id="nodes"></g></svg></div><div id="boardHint">قلمرو را انتخاب کن · در حمله ابتدا مبدأ و سپس مقصد را لمس کن</div><div id="commandDock"><div class="dockLabel"><span>فرماندهی میدان نبرد</span><small>TACTICAL CONTROLS</small></div><div class="actions"><button id="deploy"><span class="btnGlyph">♟</span><span>استقرار نیرو</span></button><button id="attack"><span class="btnGlyph">⚔</span><span>حمله</span></button><button id="fortify"><span class="btnGlyph">⇄</span><span>جابه‌جایی</span></button><button id="end"><span class="btnGlyph">⏭</span><span>پایان نوبت ←</span></button><button id="trade"><span class="btnGlyph">♜</span><span>کارت‌ها</span></button><button id="save"><span class="btnGlyph">◈</span><span>ذخیره</span></button></div></div><div id="toast" class="toast"></div></section>
 <aside id="side"><div class="panel"><div class="turn"><div class="turnName"><i class="dot" id="turnDot"></i> <span id="turnPlayer">فرمانده</span></div><span class="phase" id="phase">آماده‌سازی</span></div><div class="hint" id="turnInfo">برای آغاز بازی، تنظیمات را انتخاب کن.</div></div><div class="panel"><h2>فرماندهان</h2><div class="players" id="players"></div></div><div class="panel"><h2>قلمرو انتخاب‌شده</h2><div class="detail" id="detail">هنوز قلمرویی انتخاب نشده است.</div></div><div class="panel"><h2>کارت‌های قلمرو <span id="cardCount"></span></h2><div class="cardrow" id="cards"></div><div class="hint">با فتح حداقل یک قلمرو در هر نوبت، یک کارت دریافت می‌کنی.</div></div><div class="panel"><h2>گزارش نبردها</h2><div class="log" id="log"><div>ستاد فرماندهی آماده است.</div></div></div></aside></main><footer><div class="legend" id="legend"></div><div>RISK ENGINE · CLASSIC 42 · MAP: GR0GMINT (CC BY-SA 3.0 / GFDL)</div></footer></div>
 <div id="modal"><div class="dialog" id="setup"><h2>WORLD DOMINATION</h2><p>نبرد جهانی بر اساس قوانین کلاسیک ریسک. تعداد فرماندهان، تعداد بازیکنان انسانی و شیوه بازی را انتخاب کن.</p><div class="setupGrid"><label class="field">تعداد کل فرماندهان<select id="total"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><label class="field">بازیکنان انسانی<select id="humans"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="field">درجه هوش مصنوعی<select id="difficulty"><option value="easy">آسان</option><option value="normal" selected>متوسط</option><option value="hard">سخت</option></select></label><label class="field">شیوه بازی<select id="mode"><option value="classic" selected>قوانین کلاسیک</option><option value="quick">شروع سریع</option></select></label></div><button class="gold wide" id="start">شروع جنگ جهانی</button><button class="wide" id="resume">ادامه بازی ذخیره‌شده</button><p style="font-size:9px">در حالت چندنفره محلی، بازیکنان به نوبت از همین دستگاه استفاده می‌کنند. هیچ پرداخت واقعی در بازی وجود ندارد.</p></div><div class="dialog hidden" id="battle"><h2>گزارش درگیری</h2><p id="battleText"></p><div class="battleDice" id="diceA"></div><div style="text-align:center;color:#aebdc4;font-size:10px">مهاجم در برابر مدافع</div><div class="battleDice" id="diceD"></div><button class="gold wide" id="battleOk">ادامه عملیات</button></div><div class="dialog hidden" id="gameover"><h2>پیروزی نهایی</h2><p id="winnerText"></p><button class="gold wide" id="newGame">بازی جدید</button></div></div>
 <script>
