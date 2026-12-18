@@ -48,7 +48,7 @@ function playSfx(kind){
  if(!sfxEnabled || kind==='select' || kind==='undo')return;
  const sound=new Audio(SFX_FILE);
  sound.preload='auto';
- sound.volume=kind==='capture'||kind==='mate'||kind==='check'?.9:.62;
+ sound.volume=(kind==='capture'||kind==='mate'||kind==='check') ? 0.9 : 0.62;
  sound.play().catch(err=>console.warn('SFX playback unavailable:',err));
 }
 function startMusic(){
