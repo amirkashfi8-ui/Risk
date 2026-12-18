@@ -28,6 +28,10 @@ async function buildMap(){
  land.innerHTML='';nodes.innerHTML='';links.innerHTML='';
  const res=await fetch('map.svg');if(!res.ok)throw new Error('map.svg unavailable');
  const source=new DOMParser().parseFromString(await res.text(),'image/svg+xml');
+ // The SVG paths inherit this parent transform. Apply it to the imported paths too;
+ // territory centroids are already in transformed map coordinates.
+ const mapTransform=source.querySelector('g[transform]')?.getAttribute('transform');
+ if(mapTransform)land.setAttribute('transform',mapTransform);
  const palette={NA:'#d6c18a',SA:'#c78d70',EU:'#8da7bd',AF:'#b99a72',AS:'#91a88a',OC:'#9b91bd'};
  [...source.querySelectorAll('path[data-index]')].forEach(original=>{
   const i=+original.getAttribute('data-index'),t=T[i],path=document.importNode(original,true);
